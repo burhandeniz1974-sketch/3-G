@@ -19,69 +19,42 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:"Trebuchet MS",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-:root{--ink:#1F2A37;--muted:#6B7787;--line:#E6EAF0;--bg:#FFF8EB;--brand:#2563EB}
-body{background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:env(safe-area-inset-bottom)}
+body{background:#FFF8EB;color:#1F2A37;line-height:1.5;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .wrap{max-width:960px;margin:0 auto;padding:0 18px}
-header.top{position:-webkit-sticky;position:sticky;top:0;z-index:50;background:#fff;border-bottom:4px solid #FFC93C;padding-top:env(safe-area-inset-top)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;text-decoration:none;color:var(--ink)}
-.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#FF6B6B,#FFC93C);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-right:12px}
-.brand b{display:block;font-size:1rem;line-height:1.2}.brand small{color:var(--muted);font-size:.78rem}
+header.top{position:-webkit-sticky;position:sticky;top:0;z-index:20;background:#fff;border-bottom:4px solid #FFC93C;padding-top:env(safe-area-inset-top)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;text-decoration:none;color:#1F2A37}
+.mark{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#FF6B6B,#FFC93C);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-right:12px;font-size:1.25rem}
+.brand b{display:block;font-size:1.32rem;line-height:1.15}
+.brand small{color:#6B7787;font-size:.94rem;font-weight:700}
 #mbtn{background:#2563EB;border:none;color:#fff;border-radius:20px;padding:10px 16px;font-weight:700;font-size:.92rem;cursor:pointer}
-#mpanel{display:none;position:absolute;right:0;left:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 14px 28px rgba(31,42,55,.12)}
+#mpanel{display:none;position:absolute;right:0;left:0;top:100%;background:#fff;border-bottom:1px solid #E6EAF0;box-shadow:0 14px 28px rgba(31,42,55,.14)}
 #mpanel.open{display:block}
-#mpanel .wrap{display:grid;grid-template-columns:1fr 1fr;grid-gap:2px 12px;padding-top:10px;padding-bottom:14px}
+#mpanel .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding-top:12px;padding-bottom:16px}
 @media(min-width:700px){#mpanel .wrap{grid-template-columns:repeat(3,1fr)}}
-#mpanel a{display:block;text-decoration:none;color:var(--ink);padding:11px;border-radius:12px;font-size:.97rem}
-#mpanel a:hover,#mpanel a:active{background:#FFF1CC}
-.hello{font-size:1.5rem;margin:22px 0 0}.hello small{display:block;font-size:.95rem;color:var(--muted);font-weight:normal}
-.slider{position:relative;overflow:hidden;border-radius:26px;margin-top:16px;box-shadow:0 14px 34px rgba(31,42,55,.16)}
-.track{display:flex;-webkit-transition:-webkit-transform .6s ease;transition:transform .6s ease}
-.slide{min-width:100%;color:#fff;display:flex;align-items:center;justify-content:space-between;min-height:280px;padding:34px 64px 56px 34px}
-.slide .txt{max-width:560px}
-.pill{display:inline-block;background:rgba(255,255,255,.25);font-weight:700;font-size:.74rem;letter-spacing:.6px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:12px}
-.slide h2{font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.15;margin-bottom:8px}
-.slide p{opacity:.95;font-size:1.02rem;margin-bottom:20px}
-.go{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;padding:12px 22px;border-radius:30px;font-size:.98rem}
-.slide .big{font-size:clamp(70px,16vw,130px);line-height:1;margin-left:10px}
-.arrow{position:absolute;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.3);color:#fff;font-size:1.2rem;cursor:pointer}
-.arrow.l{left:12px}.arrow.r{right:12px}
-.dots{position:absolute;bottom:18px;left:0;right:0;text-align:center}
-.dots button{width:9px;height:9px;border-radius:50%;border:none;background:rgba(255,255,255,.5);margin:0 4px;padding:0;cursor:pointer}
-.dots button.on{background:#fff;width:24px;border-radius:6px}
-@media(max-width:560px){.slide{padding:28px 22px 56px}.slide .big{display:none}.arrow{display:none}}
-h2.sec{font-size:1.3rem;margin:32px 0 14px}
-.courses{display:grid;grid-template-columns:repeat(2,1fr);grid-gap:14px}
-@media(min-width:700px){.courses{grid-template-columns:repeat(5,1fr)}}
-a.tile{display:block;text-align:center;text-decoration:none;color:#fff;border-radius:20px;padding:20px 8px;font-weight:700;font-size:1rem;box-shadow:0 6px 0 rgba(0,0,0,.16);-webkit-transition:transform .15s;transition:transform .15s}
-a.tile:hover{transform:translateY(-3px)}a.tile:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
-a.tile i{display:flex;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.28);margin:0 auto 10px;align-items:center;justify-content:center;font-style:normal;font-size:2rem}
-.crumb{font-size:.85rem;color:var(--muted);padding:22px 0 0}.crumb a{color:var(--brand);text-decoration:none;font-weight:700}
-.ptitle{display:flex;align-items:center;margin:14px 0 6px}
-.ptitle i{display:flex;width:62px;height:62px;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-size:2rem;margin-right:14px}
-.ptitle h1{font-size:1.7rem}
-details.theme{background:#fff;border:2px solid #FFE0A3;border-radius:20px;margin-bottom:14px;overflow:hidden}
-details.theme summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;background:#FFE9A8;color:#7A4B00}
-details.theme summary::-webkit-details-marker{display:none}
-details.theme summary::after{content:'▾';font-size:1.1rem;-webkit-transition:transform .2s;transition:transform .2s}
-details.theme[open] summary::after{transform:rotate(180deg)}
-details.theme .rows{padding:14px 14px 4px}
-.rows a{display:flex;align-items:center;text-decoration:none;color:var(--ink);background:#fff;border:2px solid #FFE0A3;border-radius:18px;padding:12px;margin-bottom:10px}
-.rows a:active{background:#FFF8EB}
-.rows i{display:flex;width:48px;height:48px;border-radius:50%;background:#FFF1CC;align-items:center;justify-content:center;font-style:normal;font-size:1.5rem;margin-right:14px;flex-shrink:0}
-.rows b{display:block}.rows small{color:var(--muted)}
-.rows em{margin-left:auto;padding-left:10px;font-style:normal;color:#9AA6B5;font-size:1.4rem}
-.rows .new{margin-left:auto;background:#FEE2E2;color:#DC2626;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:12px;white-space:nowrap}
-.empty{background:#fff;border:2px dashed #FFD58A;border-radius:18px;padding:26px;text-align:center;color:var(--muted)}
-footer{text-align:center;padding:40px 18px 34px;font-size:.82rem;color:var(--muted);line-height:1.7}
-footer b{color:var(--ink)}
+#mpanel a{display:block;text-decoration:none;color:#1F2A37;padding:11px 12px;border-radius:12px;font-size:.96rem}
+#mpanel a:active,#mpanel a:hover{background:#FFF1CC}
+.crumb{display:inline-block;margin:16px 0 8px;color:#2563EB;text-decoration:none;font-size:.92rem;font-weight:700}
+.banner{border-radius:20px;color:#fff;padding:22px 24px;display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.banner i{width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:1.9rem;flex-shrink:0}
+.banner h1{font-size:1.55rem}
+.item{display:flex;align-items:center;gap:14px;text-decoration:none;color:#1F2A37;background:#fff;border-radius:16px;padding:16px 18px;margin-bottom:12px;box-shadow:0 2px 10px rgba(31,42,55,.06);border:1px solid #EDF0F5;transition:transform .15s}
+.item:hover{transform:translateY(-2px)}
+.item i{font-style:normal;font-size:1.75rem;flex-shrink:0}
+.item span{flex:1}
+.item b{display:block;font-size:1.05rem}
+.item small{color:#6B7787;font-size:.86rem}
+.item em{font-style:normal;font-weight:700;color:#2563EB;font-size:1.25rem}
+.badge-done{background:#16A34A;color:#fff;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:10px;margin-left:6px;display:none}
+.item.is-done .badge-done{display:inline-block}
+footer{text-align:center;padding:42px 18px 20px;font-size:.82rem;color:#6B7787;line-height:1.7}
+footer b{color:#1F2A37}
 </style>
 <script>
-/* KORUMA-KALKANI-v1 — Burhan DENİZ, Ali Kuşçu İlkokulu 3-G (2 ve 5. katman: imza + alan adı uyarısı) */
+/* KORUMA-KALKANI-v1 — Burhan DENİZ, Ali Kuşçu İlkokulu 3-G */
 (function(){
   try{ console.log('%c© 2026 Burhan DENİZ — Ali Kuşçu İlkokulu 3-G Sınıfı','color:#2563EB;font-weight:bold;font-size:13px;'); }catch(e){}
-
-  var ALLOWED=["burhandeniz21.github.io"];
+  var ALLOWED=["burhandeniz1974-sketch.github.io","burhandeniz21.github.io"];
   function toast(msg,ms){
     try{
       var t=document.createElement('div');
@@ -96,10 +69,9 @@ footer b{color:var(--ink)}
   document.addEventListener('contextmenu',function(){
     toast('© Burhan DENİZ — Ali Kuşçu İlkokulu 3-G Sınıfı için hazırlanmıştır.');
   });
-
   function checkDomain(){
     var h=location.hostname,p=location.protocol;
-    if(p==='file:'||h===''||h==='localhost'||h==='127.0.0.1')return; // USB / yerel kullanım
+    if(p==='file:'||h===''||h==='localhost'||h==='127.0.0.1')return;
     var ok=false;
     for(var i=0;i<ALLOWED.length;i++){ if(h===ALLOWED[i]||h.slice(-(ALLOWED[i].length+1))==='.'+ALLOWED[i]){ ok=true;break; } }
     if(ok)return;
@@ -120,12 +92,86 @@ footer b{color:var(--ink)}
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><span class="mark">3G</span><span><b>Ali Kuşçu İlkokulu</b><small>3-G Sınıfı</small></span></a><button id="mbtn" type="button">Dersler ▾</button></div><div id="mpanel"><div class="wrap"><a href="hayat-bilgisi.html">🌍&nbsp; Hayat Bilgisi</a><a href="fen-bilimleri.html">🔬&nbsp; Fen Bilimleri</a><a href="matematik.html">🧮&nbsp; Matematik</a><a href="turkce.html">📖&nbsp; Türkçe</a><a href="ingilizce.html">🔤&nbsp; İngilizce</a><a href="gorsel-sanatlar.html">🎨&nbsp; Görsel Sanatlar</a><a href="muzik.html">🎵&nbsp; Müzik</a><a href="beden-egitimi.html">⚽&nbsp; Beden Eğitimi</a><a href="serbest-etkinlikler.html">🧩&nbsp; Serbest Etkinlikler</a><a href="satranc.html">♟️&nbsp; Satranç</a><a href="index.html">🏠&nbsp; Ana Sayfa</a></div></div></header>
-<div class="wrap"><div class="crumb"><a href="index.html">Ana Sayfa</a> &nbsp;/&nbsp; İngilizce</div><div class="ptitle"><i style="background:#3B82F633">🔤</i><h1>İngilizce</h1></div><h2 class="sec">Konular</h2><details class="theme" open><summary>Theme 1 - School Life</summary><div class="rows"><a href="diyaloglar-okuma.html"><i>📖</i><span><b>Ders Kitabı Okuma Alanı</b><small>Sayfa 28, 34, 35 – etkileşimli çeviri ve seslendirme</small></span><span class="new">Bu hafta</span></a><a href="sayfa28-okul-diyaloglari.html"><i>📘</i><span><b>Sayfa 28 – Okul Diyalogları</b><small>Ay, doğum günü, hemşire, kütüphaneci ve görevliler</small></span><span class="new">Bu hafta</span></a><a href="sayfa34-35-resimli-hikaye.html"><i>🎉</i><span><b>Sayfa 34-35 – Resimli Hikaye</b><small>Eda'nın Doğum Günü Sürprizi</small></span><span class="new">Bu hafta</span></a><a href="who-is-he-she.html"><i>🙋</i><span><b>Who is he? Who is she?</b><small>Kim? O kim? He / She</small></span><em>›</em></a><a href="must-mustnt.html"><i>🚦</i><span><b>Must / Mustn't – School Rules</b><small>Okul kuralları: zorunluluk ve yasak</small></span><em>›</em></a><a href="there-is-are.html"><i>🔎</i><span><b>There is / There are</b><small>Var – Var mı? Soru ve cevaplar</small></span><em>›</em></a><a href="school-people.html"><i>🎒</i><span><b>People at School</b><small>Okuldaki kişiler ve "How many…?" cümleleri</small></span><em>›</em></a><a href="school-places.html"><i>🏫</i><span><b>Places at School</b><small>Okuldaki yerler</small></span><em>›</em></a><a href="school-birthday.html"><i>🎉</i><span><b>Birthday, Months & Questions</b><small>Doğum günü, aylar ve soru kalıpları</small></span><em>›</em></a><a href="dogum-gunu.html"><i>🎂</i><span><b>When is your birthday?</b><small>Doğum günü kelimeleri ve soru kalıbı</small></span><em>›</em></a><a href="gunun-bolumleri.html"><i>🌅</i><span><b>Parts of the Day</b><small>Günün bölümleri ve selamlaşma</small></span><em>›</em></a><a href="gunler.html"><i>📅</i><span><b>Whose birthday is in January?</b><small>Soru kalıbı ve haftanın günleri</small></span><em>›</em></a><a href="aylar.html"><i>🗓️</i><span><b>Months of the Year</b><small>Yılın ayları</small></span><em>›</em></a></div></details></div>
+<div class="wrap">
+  <a class="crumb" href="index.html">← Ana Sayfa</a>
+  <div class="banner" style="background:#3B82F6"><i>🔤</i><h1>İngilizce</h1></div>
+
+  <a class="item" data-act="school-objects" href="school-objects.html">
+    <i>🎒</i>
+    <span>
+      <b>School Objects (Okul Eşyaları) – 20 Kelime <span class="badge-done">✅ Tamamlandı</span></b>
+      <small>Ezber kartı, eşleştirme, şans çarkı, dinleme, yazma ve kelime avı (20 kelimenin tamamı).</small>
+    </span>
+    <em>›</em>
+  </a>
+
+  <a class="item" data-act="alfabe" href="i_ngilizce_alfabe_etkinli_i.html">
+    <i>🅰️</i>
+    <span>
+      <b>İngilizce Alfabe (A–Z) <span class="badge-done">✅ Tamamlandı</span></b>
+      <small>26 harfin sesli okunuşları, harf eşleştirme, alfabetik sıralama ve kelime avı.</small>
+    </span>
+    <em>›</em>
+  </a>
+
+  <a class="item" data-act="sayilar-20" href="20_ye_kadar_say_lar_ve_ritmik_saymalar.html">
+    <i>🔢</i>
+    <span>
+      <b>1–20 Sayılar ve Ritmik Saymalar <span class="badge-done">✅ Tamamlandı</span></b>
+      <small>20'ye kadar İngilizce sayılar, ikişer-üçer-beşer ritmik sayma ve sesli testler.</small>
+    </span>
+    <em>›</em>
+  </a>
+
+  <a class="item" data-act="sayfa28-okul-diyaloglari" href="sayfa28-okul-diyaloglari.html">
+    <i>📘</i>
+    <span>
+      <b>Sayfa 28 – Okul Diyalogları <span class="badge-done">✅ Tamamlandı</span></b>
+      <small>Ay, doğum günü, hemşire, kütüphaneci ve görevliler.</small>
+    </span>
+    <em>›</em>
+  </a>
+
+  <a class="item" data-act="sayfa34-35-resimli-hikaye" href="sayfa34-35-resimli-hikaye.html">
+    <i>🎉</i>
+    <span>
+      <b>Sayfa 34-35 – Resimli Hikaye <span class="badge-done">✅ Tamamlandı</span></b>
+      <small>Eda'nın Doğum Günü Sürprizi (sesli ve çevirili).</small>
+    </span>
+    <em>›</em>
+  </a>
+
+  <a class="item" data-act="gunler" href="gunler.html">
+    <i>📅</i>
+    <span>
+      <b>Haftanın Günleri (Days of the Week) <span class="badge-done">✅ Tamamlandı</span></b>
+      <small>Sesli dinle, yaz, eşleştir, sırala ve kelime avı çöz.</small>
+    </span>
+    <em>›</em>
+  </a>
+
+  <a class="item" data-act="gunun-bolumleri" href="gunun-bolumleri.html">
+    <i>🌤️</i>
+    <span>
+      <b>Günün Bölümleri ve Selamlaşma <span class="badge-done">✅ Tamamlandı</span></b>
+      <small>Good morning, good afternoon, good evening, good night.</small>
+    </span>
+    <em>›</em>
+  </a>
+</div>
 <footer><b>Ali Kuşçu İlkokulu · 3-G Sınıfı</b><br>Hazırlayan: Burhan DENİZ</footer>
 <script>
-(function(){var b=document.getElementById('mbtn'),p=document.getElementById('mpanel');
-b.addEventListener('click',function(){p.classList.toggle('open');});
-p.addEventListener('click',function(e){if(e.target.tagName==='A')p.classList.remove('open');});})();
+(function(){
+  var b=document.getElementById('mbtn'),p=document.getElementById('mpanel');
+  b.addEventListener('click',function(){p.classList.toggle('open');});
+  p.addEventListener('click',function(e){if(e.target.tagName==='A')p.classList.remove('open');});
+  try{
+    var done=JSON.parse(localStorage.getItem('3g_completed_activities')||'[]');
+    document.querySelectorAll('.item[data-act]').forEach(function(el){
+      if(done.indexOf(el.getAttribute('data-act'))!==-1)el.classList.add('is-done');
+    });
+  }catch(e){}
+})();
 </script>
 </body>
 </html>

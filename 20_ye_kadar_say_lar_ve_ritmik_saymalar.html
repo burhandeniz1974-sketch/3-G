@@ -1,0 +1,724 @@
+<!--
+  ============================================================
+  © 2026 Burhan DENİZ — Ali Kuşçu İlkokulu 3-G Sınıfı
+  Dosya: 20_ye_kadar_say_lar_ve_ritmik_saymalar.html
+  KORUMA-KALKANI-v1
+  ============================================================
+-->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1–20 Sayılar ve Ritmik Saymalar – Ali Kuşçu İlkokulu 3-G</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Trebuchet MS",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+:root{--ink:#1F2A37;--muted:#6B7787;--line:#E2E8F0;--bg:#F4F8FB;--brand:#2563EB;--gold:#FFC93C;--card:#FFFFFF}
+body{background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Üst Gezinme */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.back-link{color:#2563EB;text-decoration:none;font-weight:800;font-size:.95rem;display:inline-flex;align-items:center;gap:6px}
+.student-badge{background:#fff;border:2px solid #FDE68A;border-radius:14px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--ink)}
+
+/* Mavi Başlık Kartı (Görseldeki Şablon) */
+.hero-banner{background:linear-gradient(135deg,#3B82F6,#2563EB);color:#fff;border-radius:20px;padding:20px 22px;text-align:center;box-shadow:0 8px 20px rgba(37,99,235,.22);margin-bottom:14px}
+.hero-banner h1{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;justify-content:center;gap:8px}
+.hero-banner p{font-size:.92rem;opacity:.95}
+
+/* Puan Çubuğu */
+.score-bar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.score-val{font-size:1.05rem;font-weight:800;display:flex;align-items:center;gap:6px}
+.score-val span{color:#2563EB}
+.reset-btn{background:#F1F5F9;border:1px solid #CBD5E1;color:#334155;font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:10px;cursor:pointer}
+.reset-btn:active{transform:scale(.97)}
+
+/* Yatay Kaydırılabilir Sekme Çubuğu */
+.tabs-scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:12px;scrollbar-width:thin}
+.tab-btn{flex:0 0 auto;background:#fff;border:2px solid #93C5FD;color:#1D4ED8;font-weight:700;font-size:.88rem;padding:8px 15px;border-radius:999px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.tab-btn.active{background:#2563EB;border-color:#2563EB;color:#fff;box-shadow:0 4px 10px rgba(37,99,235,.25)}
+
+/* Ana Etkinlik Paneli */
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 18px;box-shadow:0 6px 20px rgba(15,23,42,.05);min-height:420px}
+.panel-title{text-align:center;color:#2563EB;font-size:1.15rem;font-weight:800;padding-bottom:12px;margin-bottom:16px;border-bottom:2px dashed #E2E8F0}
+
+/* Ezber Kartları */
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.fc-card{background:linear-gradient(180deg,#F8FAFC,#EFF6FF);border:2px solid #DBEAFE;border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s;user-select:none}
+.fc-card:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(37,99,235,.12)}
+.fc-card:active{transform:scale(.97)}
+.fc-emoji{font-size:2.3rem;margin-bottom:6px;display:block}
+.fc-en{font-weight:800;font-size:1.02rem;color:#1E3A8A}
+.fc-tr{font-size:.84rem;color:#475569;margin-top:3px;font-weight:600}
+.fc-sound{display:inline-block;margin-top:6px;background:#DBEAFE;color:#1D4ED8;font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:10px}
+
+/* Çarkıfelek Özel Stilleri (Görseldeki Şablona Birebir Uyumlu) */
+.wheel-stage{display:flex;flex-direction:column;align-items:center}
+.wheel-box{position:relative;width:320px;height:320px;max-width:86vw;max-height:86vw;margin:6px auto 12px;touch-action:none}
+@media(min-width:520px){.wheel-box{width:350px;height:350px}}
+.wheel-pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:26px solid #F43F5E;z-index:10;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+#wheelCanvas{width:100%;height:100%;border-radius:50%;box-shadow:0 8px 24px rgba(15,23,42,.18);cursor:grab;display:block}
+#wheelCanvas:active{cursor:grabbing}
+.wheel-hint{font-size:.82rem;color:#64748B;text-align:center;margin-bottom:6px;max-width:540px}
+.kalan-text{font-weight:800;color:#475569;font-size:.98rem;margin:6px 0 12px}
+.spin-btn{width:100%;max-width:640px;background:#3B82F6;color:#fff;border:none;border-radius:14px;padding:13px 20px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(59,130,246,.3);display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,background .15s}
+.spin-btn:hover{background:#2563EB}
+.spin-btn:active{transform:scale(.98)}
+.spin-btn:disabled{opacity:.6;cursor:not-allowed}
+
+.prompt-area{text-align:center;margin:18px 0 14px;width:100%}
+.prompt-word{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:1.85rem;font-weight:900;color:#1E293B;cursor:pointer;padding:8px 18px;border-radius:16px;background:#F8FAFC;border:2px dashed #CBD5E1;transition:background .15s,border-color .15s}
+.prompt-word:hover{background:#EFF6FF;border-color:#3B82F6}
+.prompt-sub{font-size:.84rem;color:#64748B;margin-top:6px;font-weight:600}
+
+/* 4 Renkli Şık Kartları (Görseldeki A-Turuncu, B-Yeşil, C-Mor, D-Mavi) */
+.options-grid{display:grid;grid-template-columns:1fr;gap:12px;width:100%;max-width:680px;margin:0 auto}
+@media(min-width:560px){.options-grid{grid-template-columns:1fr 1fr}}
+.opt-card{border:none;border-radius:16px;padding:16px 14px;color:#fff;font-weight:800;cursor:pointer;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.15);transition:transform .12s,opacity .15s;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:82px}
+.opt-card:hover{transform:translateY(-2px)}
+.opt-card:active{transform:translateY(2px)}
+.opt-card .opt-letter{font-size:.78rem;opacity:.9;margin-bottom:4px;letter-spacing:.5px}
+.opt-card .opt-text{font-size:1.12rem;line-height:1.25}
+.opt-A{background:#F97316}
+.opt-B{background:#16A34A}
+.opt-C{background:#9333EA}
+.opt-D{background:#2563EB}
+.opt-card.correct{outline:4px solid #15803D;transform:scale(1.02)}
+.opt-card.wrong{opacity:.45;transform:scale(.97)}
+
+.feedback-banner{margin-top:14px;padding:12px 16px;border-radius:14px;font-weight:800;text-align:center;font-size:.98rem;display:none;max-width:680px;width:100%}
+.feedback-banner.ok{display:block;background:#DCFCE7;color:#166534;border:1px solid #86EFAC}
+.feedback-banner.err{display:block;background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5}
+
+/* Diğer Standart Etkinlik Stilleri */
+.quiz-box{max-width:560px;margin:0 auto;text-align:center}
+.q-big{font-size:2rem;font-weight:900;color:#1E3A8A;margin:12px 0}
+.q-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.q-btn{background:#F8FAFC;border:2px solid #CBD5E1;border-radius:14px;padding:14px 10px;font-weight:800;font-size:1rem;color:#1E293B;cursor:pointer}
+.q-btn:hover{border-color:#3B82F6;background:#EFF6FF}
+.q-btn.ok{background:#DCFCE7;border-color:#16A34A;color:#166534}
+.q-btn.bad{background:#FEE2E2;border-color:#DC2626;color:#991B1B}
+.input-row{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.txt-in{border:2px solid #93C5FD;border-radius:12px;padding:10px 14px;font-size:1.05rem;font-weight:700;outline:none;width:220px;text-align:center}
+.act-btn{background:#2563EB;color:#fff;border:none;border-radius:12px;padding:10px 18px;font-weight:800;font-size:.95rem;cursor:pointer}
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:0 auto}
+.m-btn{width:100%;padding:12px;border-radius:12px;border:2px solid #CBD5E1;background:#fff;font-weight:800;font-size:.96rem;cursor:pointer;margin-bottom:8px}
+.m-btn.sel{background:#DBEAFE;border-color:#2563EB;color:#1E40AF}
+.m-btn.done{background:#DCFCE7;border-color:#16A34A;color:#166534;opacity:.7;pointer-events:none}
+
+.mode-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.mode-pill{background:#F1F5F9;border:2px solid #CBD5E1;color:#334155;font-weight:800;font-size:.82rem;padding:6px 12px;border-radius:12px;cursor:pointer}
+.mode-pill.active{background:#7C3AED;border-color:#7C3AED;color:#fff}
+.neighbor-strip{display:inline-flex;align-items:center;gap:8px;background:#F3E8FF;border:1px solid #D8B4FE;color:#581C87;padding:5px 14px;border-radius:999px;font-weight:800;font-size:.88rem;margin-top:8px}
+
+footer{text-align:center;padding:28px 16px 10px;font-size:.82rem;color:var(--muted)}
+</style>
+<script>
+/* KORUMA-KALKANI-v1 — Burhan DENİZ, Ali Kuşçu İlkokulu 3-G */
+(function(){
+  document.addEventListener('contextmenu',function(){
+    var t=document.createElement('div');
+    t.textContent='© Burhan DENİZ — Ali Kuşçu İlkokulu 3-G Sınıfı için hazırlanmıştır.';
+    t.style.cssText='position:fixed;left:12px;right:12px;bottom:16px;z-index:99999;background:#1F2A37;color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;text-align:center;pointer-events:none;';
+    document.body.appendChild(t);
+    setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },2500);
+  });
+})();
+
+function speakEn(text, rate){
+  try {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'en-US';
+    u.rate = rate || 0.88;
+    var voices = window.speechSynthesis.getVoices();
+    var enVoice = voices.find(function(v){ return /en[-_]US/i.test(v.lang) && /Google|Natural|Samantha|Daniel|Zira/i.test(v.name); })
+               || voices.find(function(v){ return /^en/i.test(v.lang); });
+    if (enVoice) u.voice = enVoice;
+    window.speechSynthesis.speak(u);
+  } catch(e){}
+}
+if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = function(){}; }
+
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back-link" href="ingilizce.html">← Etkinliklere dön</a>
+    <div class="student-badge" id="studentBadge">👤 3-G Öğrencisi</div>
+  </div>
+
+  <div class="hero-banner" style="background:linear-gradient(135deg,#059669,#0D9488)">
+    <h1>🔢 1–20 Sayılar ve Ritmik Saymalar</h1>
+    <p>3. Sınıf İngilizce – Theme 2: Numbers · 1'den 20'ye Kadar Sayılar ve Ritmik Saymalar</p>
+  </div>
+
+  <div class="score-bar">
+    <div class="score-val">⭐ Toplam: <span id="scoreVal">0</span> / <span id="maxScoreVal">200</span></div>
+    <button class="reset-btn" id="resetAllBtn" type="button">Puanları Sıfırla</button>
+  </div>
+
+  <div class="tabs-scroll" id="tabBar">
+    <button class="tab-btn active" data-tab="cards">1. Sayı Kartları (1–20)</button>
+    <button class="tab-btn" data-tab="skip">2. Ritmik Saymalar</button>
+    <button class="tab-btn" data-tab="match">3. Eşleştirme</button>
+    <button class="tab-btn" data-tab="test">4. Test</button>
+    <button class="tab-btn" data-tab="write">5. Yazma</button>
+    <button class="tab-btn" data-tab="listen">6. Dinle</button>
+    <button class="tab-btn" data-tab="wheel">7. Çarkıfelek 🎡</button>
+  </div>
+
+  <div class="panel" id="mainPanel"></div>
+</div>
+
+<footer><b>Ali Kuşçu İlkokulu · 3-G Sınıfı</b> · Hazırlayan: Burhan DENİZ</footer>
+
+<script>
+const NUMBERS = [
+  { num: 1, en: "One", tr: "1 (Bir)" },
+  { num: 2, en: "Two", tr: "2 (İki)" },
+  { num: 3, en: "Three", tr: "3 (Üç)" },
+  { num: 4, en: "Four", tr: "4 (Dört)" },
+  { num: 5, en: "Five", tr: "5 (Beş)" },
+  { num: 6, en: "Six", tr: "6 (Altı)" },
+  { num: 7, en: "Seven", tr: "7 (Yedi)" },
+  { num: 8, en: "Eight", tr: "8 (Sekiz)" },
+  { num: 9, en: "Nine", tr: "9 (Dokuz)" },
+  { num: 10, en: "Ten", tr: "10 (On)" },
+  { num: 11, en: "Eleven", tr: "11 (On bir)" },
+  { num: 12, en: "Twelve", tr: "12 (On iki)" },
+  { num: 13, en: "Thirteen", tr: "13 (On üç)" },
+  { num: 14, en: "Fourteen", tr: "14 (On dört)" },
+  { num: 15, en: "Fifteen", tr: "15 (On beş)" },
+  { num: 16, en: "Sixteen", tr: "16 (On altı)" },
+  { num: 17, en: "Seventeen", tr: "17 (On yedi)" },
+  { num: 18, en: "Eighteen", tr: "18 (On sekiz)" },
+  { num: 19, en: "Nineteen", tr: "19 (On dokuz)" },
+  { num: 20, en: "Twenty", tr: "20 (Yirmi)" }
+];
+
+
+// --- ETKİLEŞİMLİ ÇARKIFELEK MOTORU (ELLE SÜRÜKLEME + OTOMATİK DÖNDÜRME) ---
+const WHEEL_COLORS = [
+  '#DC2626', '#2563EB', '#A855F7', '#16A34A', '#F97316',
+  '#0D9488', '#DB2777', '#7C3AED', '#CA8A04', '#0284C7',
+  '#E11D48', '#059669', '#D97706', '#4F46E5', '#0891B2'
+];
+
+class InteractiveWheel {
+  constructor(config) {
+    this.canvas = document.getElementById(config.canvasId);
+    this.ctx = this.canvas.getContext('2d');
+    this.allItems = config.items;
+    this.remaining = config.items.slice();
+    this.onSelect = config.onSelect;
+    this.onCountChange = config.onCountChange;
+    this.getLabel = config.getLabel || (item => item.en);
+    this.rotation = 0;
+    this.angularVelocity = 0;
+    this.isSpinning = false;
+    this.isDragging = false;
+    this.lastDragAngle = 0;
+    this.dragSamples = [];
+    this.selectedItem = null;
+    this.animFrame = null;
+
+    this.setupHighDPI();
+    this.bindEvents();
+    this.draw();
+    if (this.onCountChange) this.onCountChange(this.remaining.length);
+  }
+
+  setupHighDPI() {
+    const dpr = window.devicePixelRatio || 1;
+    const size = 360;
+    this.canvas.width = size * dpr;
+    this.canvas.height = size * dpr;
+    this.ctx.scale(dpr, dpr);
+    this.size = size;
+  }
+
+  reset() {
+    this.remaining = this.allItems.slice();
+    this.selectedItem = null;
+    this.isSpinning = false;
+    this.angularVelocity = 0;
+    if (this.animFrame) cancelAnimationFrame(this.animFrame);
+    this.draw();
+    if (this.onCountChange) this.onCountChange(this.remaining.length);
+  }
+
+  removeItem(itemToRemove) {
+    this.remaining = this.remaining.filter(x => x !== itemToRemove);
+    if (this.onCountChange) this.onCountChange(this.remaining.length);
+    this.draw();
+  }
+
+  getPointerAngle(clientX, clientY) {
+    const rect = this.canvas.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    return Math.atan2(clientY - cy, clientX - cx);
+  }
+
+  bindEvents() {
+    const startDrag = (x, y) => {
+      if (this.isSpinning || this.remaining.length === 0) return;
+      this.isDragging = true;
+      this.lastDragAngle = this.getPointerAngle(x, y);
+      this.dragSamples = [{ angle: this.rotation, time: performance.now() }];
+    };
+
+    const moveDrag = (x, y) => {
+      if (!this.isDragging) return;
+      const currentAngle = this.getPointerAngle(x, y);
+      let delta = currentAngle - this.lastDragAngle;
+      if (delta > Math.PI) delta -= Math.PI * 2;
+      if (delta < -Math.PI) delta += Math.PI * 2;
+      this.rotation += delta;
+      this.lastDragAngle = currentAngle;
+      const now = performance.now();
+      this.dragSamples.push({ angle: this.rotation, time: now });
+      if (this.dragSamples.length > 6) this.dragSamples.shift();
+      this.draw();
+    };
+
+    const endDrag = () => {
+      if (!this.isDragging) return;
+      this.isDragging = false;
+      if (this.dragSamples.length >= 2) {
+        const first = this.dragSamples[0];
+        const last = this.dragSamples[this.dragSamples.length - 1];
+        const dt = (last.time - first.time) / 1000;
+        if (dt > 0.01) {
+          let vel = (last.angle - first.angle) / dt;
+          if (Math.abs(vel) > 1.2) {
+            this.angularVelocity = Math.max(-28, Math.min(28, vel));
+            this.startPhysicsLoop();
+            return;
+          }
+        }
+      }
+      if (this.remaining.length > 0) {
+        this.finishSpin();
+      }
+    };
+
+    this.canvas.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+    window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+    window.addEventListener('mouseup', () => endDrag());
+
+    this.canvas.addEventListener('touchstart', e => {
+      if (e.touches.length > 0) {
+        e.preventDefault();
+        startDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: false });
+    window.addEventListener('touchmove', e => {
+      if (this.isDragging && e.touches.length > 0) {
+        moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+    window.addEventListener('touchend', () => endDrag());
+  }
+
+  spinAuto() {
+    if (this.isSpinning || this.remaining.length === 0) return;
+    const dir = Math.random() < 0.15 ? -1 : 1;
+    this.angularVelocity = dir * (16 + Math.random() * 10);
+    this.startPhysicsLoop();
+  }
+
+  startPhysicsLoop() {
+    this.isSpinning = true;
+    const spinBtn = document.getElementById('spinBtn');
+    if (spinBtn) spinBtn.disabled = true;
+    let lastTime = performance.now();
+
+    const step = (now) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      this.rotation += this.angularVelocity * dt;
+      this.angularVelocity *= Math.pow(0.28, dt);
+      this.draw();
+
+      if (Math.abs(this.angularVelocity) < 0.08) {
+        this.angularVelocity = 0;
+        this.isSpinning = false;
+        if (spinBtn) spinBtn.disabled = false;
+        this.finishSpin();
+      } else {
+        this.animFrame = requestAnimationFrame(step);
+      }
+    };
+    this.animFrame = requestAnimationFrame(step);
+  }
+
+  finishSpin() {
+    const n = this.remaining.length;
+    if (n === 0) return;
+    const sliceAngle = (Math.PI * 2) / n;
+    const pointerAngle = -Math.PI / 2;
+    let relAngle = (pointerAngle - this.rotation) % (Math.PI * 2);
+    if (relAngle < 0) relAngle += Math.PI * 2;
+    const index = Math.floor(relAngle / sliceAngle) % n;
+    this.selectedItem = this.remaining[index];
+    if (this.onSelect) this.onSelect(this.selectedItem);
+  }
+
+  draw() {
+    const ctx = this.ctx;
+    const size = this.size;
+    const cx = size / 2;
+    const cy = size / 2;
+    const radius = size / 2 - 6;
+    ctx.clearRect(0, 0, size, size);
+
+    const n = this.remaining.length;
+    if (n === 0) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = '#16A34A';
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 20px "Trebuchet MS", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Tebrikler! Hepsi Tamamlandı 🎉', cx, cy);
+      return;
+    }
+
+    const sliceAngle = (Math.PI * 2) / n;
+    for (let i = 0; i < n; i++) {
+      const start = this.rotation + i * sliceAngle;
+      const end = start + sliceAngle;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, radius, start, end);
+      ctx.closePath();
+      ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(start + sliceAngle / 2);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#FFFFFF';
+      const label = this.getLabel(this.remaining[i]);
+      const fontSize = n >= 22 ? 10.5 : (n >= 16 ? 11.5 : 13.5);
+      ctx.font = 'bold ' + fontSize + 'px "Trebuchet MS", sans-serif';
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 3;
+      ctx.fillText(label, radius - 12, 0);
+      ctx.restore();
+    }
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#3B82F6';
+    ctx.stroke();
+  }
+}
+
+
+let totalScore = 0;
+function addScore(pts) {
+  totalScore += pts;
+  document.getElementById('scoreVal').textContent = totalScore;
+  if (totalScore >= 100) {
+    try {
+      let done = JSON.parse(localStorage.getItem('3g_completed_activities') || '[]');
+      if (done.indexOf('sayilar-20') === -1) {
+        done.push('sayilar-20');
+        localStorage.setItem('3g_completed_activities', JSON.stringify(done));
+      }
+    } catch(e){}
+  }
+}
+
+try {
+  const sName = localStorage.getItem('ogrenci_ad_soyad');
+  if (sName) document.getElementById('studentBadge').textContent = '👤 ' + sName;
+} catch(e){}
+
+const panel = document.getElementById('mainPanel');
+
+function renderCards() {
+  panel.innerHTML = `<div class="panel-title">1'den 20'ye Kadar Sayılar – Tıkla ve Dinle 🔊</div>
+  <div class="fc-grid">${NUMBERS.map(n => `
+    <div class="fc-card" onclick="speakEn('${n.en}')">
+      <span class="fc-emoji" style="font-weight:900;color:#059669">${n.num}</span>
+      <div class="fc-en">${n.en}</div>
+      <div class="fc-tr">${n.tr}</div>
+      <span class="fc-sound">🔊 Dinle</span>
+    </div>`).join('')}</div>`;
+}
+
+function renderSkip() {
+  const groups = [
+    { title: "İkişer Ritmik Sayma (Counting by 2s)", seq: [2,4,6,8,10,12,14,16,18,20] },
+    { title: "Üçer Ritmik Sayma (Counting by 3s)", seq: [3,6,9,12,15,18] },
+    { title: "Dörder Ritmik Sayma (Counting by 4s)", seq: [4,8,12,16,20] },
+    { title: "Beşer Ritmik Sayma (Counting by 5s)", seq: [5,10,15,20] }
+  ];
+  panel.innerHTML = `<div class="panel-title">Ritmik Saymalar – Sayılara Tıkla ve Sesli Say 🎵</div>
+  ${groups.map(g => `
+    <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:16px;padding:14px;margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <b style="color:#065F46">${g.title}</b>
+        <button class="act-btn" style="background:#059669;font-size:.82rem;padding:6px 12px" onclick="speakEn('${g.seq.map(k => NUMBERS[k-1].en).join(', ')}', 0.8)">🔊 Hepsini Dinle</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        ${g.seq.map(k => {
+          const obj = NUMBERS[k-1];
+          return `<button class="q-btn" style="padding:8px 14px" onclick="speakEn('${obj.en}')">${obj.num} · ${obj.en}</button>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('')}`;
+}
+
+function renderMatch() {
+  const sample = shuffle(NUMBERS).slice(0, 6);
+  const left = shuffle(sample);
+  const right = shuffle(sample);
+  let selEn = null, selBtn = null, matched = 0;
+  panel.innerHTML = `<div class="panel-title">İngilizce Yazılışları ile Sayıları Eşleştir</div>
+  <div class="match-cols">
+    <div id="mLeft">${left.map(it => `<button class="m-btn" data-en="${it.en}">${it.en}</button>`).join('')}</div>
+    <div id="mRight">${right.map(it => `<button class="m-btn" data-en="${it.en}">${it.tr}</button>`).join('')}</div>
+  </div>
+  <div id="mMsg" class="feedback-banner"></div>`;
+
+  panel.querySelectorAll('#mLeft .m-btn').forEach(btn => {
+    btn.onclick = () => {
+      speakEn(btn.dataset.en);
+      panel.querySelectorAll('#mLeft .m-btn').forEach(b => b.classList.remove('sel'));
+      btn.classList.add('sel');
+      selEn = btn.dataset.en; selBtn = btn;
+    };
+  });
+  panel.querySelectorAll('#mRight .m-btn').forEach(btn => {
+    btn.onclick = () => {
+      if (!selEn) return;
+      if (btn.dataset.en === selEn) {
+        btn.classList.add('done'); selBtn.classList.add('done'); selBtn.classList.remove('sel');
+        selEn = null; matched++; addScore(10);
+        if (matched === sample.length) {
+          const m = document.getElementById('mMsg');
+          m.className = 'feedback-banner ok'; m.textContent = 'Harika! Tüm sayılar eşleşti! 🎉';
+          setTimeout(renderMatch, 1500);
+        }
+      } else {
+        btn.style.borderColor = '#DC2626';
+        setTimeout(() => btn.style.borderColor = '#CBD5E1', 500);
+      }
+    };
+  });
+}
+
+function renderTest() {
+  const q = NUMBERS[Math.floor(Math.random() * NUMBERS.length)];
+  const opts = shuffle([q, ...shuffle(NUMBERS.filter(x => x !== q)).slice(0, 3)]);
+  panel.innerHTML = `<div class="panel-title">Doğru Sayıyı Seç</div>
+  <div class="quiz-box">
+    <div class="q-big">${q.en} <button class="act-btn" style="padding:4px 10px;font-size:.85rem" onclick="speakEn('${q.en}')">🔊</button></div>
+    <div class="q-choices">${opts.map(o => `<button class="q-btn" data-ok="${o === q}">${o.tr}</button>`).join('')}</div>
+  </div>`;
+  speakEn(q.en);
+  panel.querySelectorAll('.q-btn').forEach(b => {
+    b.onclick = () => {
+      if (b.dataset.ok === 'true') { b.classList.add('ok'); addScore(10); setTimeout(renderTest, 850); }
+      else b.classList.add('bad');
+    };
+  });
+}
+
+function renderWrite() {
+  const q = NUMBERS[Math.floor(Math.random() * NUMBERS.length)];
+  panel.innerHTML = `<div class="panel-title">Verilen Sayının İngilizcesini Yaz</div>
+  <div class="quiz-box">
+    <div class="q-big" style="font-size:2.6rem;color:#059669">${q.num}</div>
+    <div style="color:#64748B;font-weight:700">${q.tr}</div>
+    <div class="input-row">
+      <input class="txt-in" id="wIn" placeholder="İngilizcesi..." autocomplete="off">
+      <button class="act-btn" id="wCheck">Kontrol Et</button>
+    </div>
+    <div id="wMsg" class="feedback-banner"></div>
+  </div>`;
+  const inp = document.getElementById('wIn'); inp.focus();
+  const check = () => {
+    const val = inp.value.trim().toLowerCase();
+    const msg = document.getElementById('wMsg');
+    if (val === q.en.toLowerCase()) {
+      speakEn(q.en); addScore(10);
+      msg.className = 'feedback-banner ok'; msg.textContent = 'Doğru! ' + q.num + ' = ' + q.en + ' 👏';
+      setTimeout(renderWrite, 1100);
+    } else {
+      msg.className = 'feedback-banner err'; msg.textContent = 'Tekrar dene! İpucu: ' + q.en[0] + '...';
+    }
+  };
+  document.getElementById('wCheck').onclick = check;
+  inp.onkeydown = e => { if (e.key === 'Enter') check(); };
+}
+
+function renderListen() {
+  const q = NUMBERS[Math.floor(Math.random() * NUMBERS.length)];
+  const opts = shuffle([q, ...shuffle(NUMBERS.filter(x => x !== q)).slice(0, 3)]);
+  panel.innerHTML = `<div class="panel-title">Dinle ve Doğru Sayıyı İşaretle</div>
+  <div class="quiz-box">
+    <button class="act-btn" style="background:#059669;font-size:1.15rem;padding:14px 26px;margin:10px 0" onclick="speakEn('${q.en}')">🔊 Sayıyı Dinle</button>
+    <div class="q-choices">${opts.map(o => `<button class="q-btn" data-ok="${o === q}">${o.tr}</button>`).join('')}</div>
+  </div>`;
+  speakEn(q.en);
+  panel.querySelectorAll('.q-btn').forEach(b => {
+    b.onclick = () => {
+      if (b.dataset.ok === 'true') { b.classList.add('ok'); addScore(10); setTimeout(renderListen, 850); }
+      else b.classList.add('bad');
+    };
+  });
+}
+
+// 7. ÇARKIFELEK ETKİNLİĞİ (1-20 SAYILARIN TAMAMI)
+let wheelInstance = null;
+function renderWheel() {
+  panel.innerHTML = `
+  <div class="panel-title">Çarkı Çevirin, Doğru Cevabı Bulun</div>
+  <div class="wheel-stage">
+    <div class="wheel-box">
+      <div class="wheel-pointer"></div>
+      <canvas id="wheelCanvas"></canvas>
+    </div>
+    <div class="wheel-hint">👆 Çarkı parmağınızla/fareyle döndürebilir veya aşağıdaki butona basabilirsiniz.</div>
+    <div class="kalan-text">Kalan: <span id="kalanCount">20</span> / 20</div>
+    <button class="spin-btn" id="spinBtn" type="button">Çarkı Çevir 🎡</button>
+
+    <div class="prompt-area" id="wheelPromptArea" style="display:none">
+      <div class="prompt-word" id="promptWordBox" title="Dinlemek için tıkla">
+        <span id="promptWordText">Fifteen</span>
+        <span style="font-size:1.25rem">🔊</span>
+      </div>
+      <div class="prompt-sub">Sayıyı tekrar dinlemek için üzerine dokunun</div>
+    </div>
+
+    <div class="options-grid" id="wheelOptions"></div>
+    <div class="feedback-banner" id="wheelFeedback"></div>
+  </div>`;
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const classes = ['opt-A', 'opt-B', 'opt-C', 'opt-D'];
+  let answered = false;
+
+  wheelInstance = new InteractiveWheel({
+    canvasId: 'wheelCanvas',
+    items: NUMBERS,
+    getLabel: item => `${item.num} · ${item.en}`,
+    onCountChange: count => {
+      const el = document.getElementById('kalanCount');
+      if (el) el.textContent = count;
+    },
+    onSelect: target => {
+      answered = false;
+      speakEn(target.en);
+
+      const promptArea = document.getElementById('wheelPromptArea');
+      const promptWordBox = document.getElementById('promptWordBox');
+      document.getElementById('promptWordText').textContent = target.en;
+      promptArea.style.display = 'block';
+      promptWordBox.onclick = () => speakEn(target.en);
+
+      const fb = document.getElementById('wheelFeedback');
+      fb.className = 'feedback-banner';
+      fb.textContent = '';
+
+      const distractors = shuffle(NUMBERS.filter(x => x !== target)).slice(0, 3);
+      const choices = shuffle([target, ...distractors]);
+      const optContainer = document.getElementById('wheelOptions');
+      optContainer.innerHTML = choices.map((c, idx) => `
+        <button class="opt-card ${classes[idx]}" data-num="${c.num}">
+          <span class="opt-letter">${letters[idx]}</span>
+          <span class="opt-text">${c.tr}</span>
+        </button>
+      `).join('');
+
+      optContainer.querySelectorAll('.opt-card').forEach(btn => {
+        btn.onclick = () => {
+          if (answered) return;
+          if (Number(btn.dataset.num) === target.num) {
+            answered = true;
+            btn.classList.add('correct');
+            speakEn(target.en);
+            addScore(10);
+            fb.className = 'feedback-banner ok';
+            fb.textContent = `🎉 Harika! "${target.en}" = ${target.tr} (+10 Puan)`;
+            wheelInstance.removeItem(target);
+          } else {
+            btn.classList.add('wrong');
+            fb.className = 'feedback-banner err';
+            fb.textContent = `❌ Tekrar dene! "${target.en}" kelimesine tıklayıp sesini dinleyebilirsin.`;
+          }
+        };
+      });
+    }
+  });
+
+  document.getElementById('spinBtn').onclick = () => {
+    if (wheelInstance.remaining.length === 0) {
+      wheelInstance.reset();
+      document.getElementById('wheelPromptArea').style.display = 'none';
+      document.getElementById('wheelOptions').innerHTML = '';
+      document.getElementById('wheelFeedback').className = 'feedback-banner';
+      return;
+    }
+    wheelInstance.spinAuto();
+  };
+}
+
+const routes = {
+  cards: renderCards,
+  skip: renderSkip,
+  match: renderMatch,
+  test: renderTest,
+  write: renderWrite,
+  listen: renderListen,
+  wheel: renderWheel
+};
+
+document.getElementById('tabBar').addEventListener('click', e => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  routes[btn.dataset.tab]();
+});
+
+document.getElementById('resetAllBtn').onclick = () => {
+  totalScore = 0;
+  document.getElementById('scoreVal').textContent = '0';
+  const activeTab = document.querySelector('.tab-btn.active').dataset.tab;
+  routes[activeTab]();
+};
+
+renderCards();
+</script>
+</body>
+</html>
