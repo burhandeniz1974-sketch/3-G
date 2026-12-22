@@ -1,0 +1,639 @@
+<!--
+  ============================================================
+  © 2026 Burhan DENİZ — Ali Kuşçu İlkokulu 3-G Sınıfı
+  Bu materyal Burhan DENİZ tarafından 3-G sınıfı öğrencileri için
+  hazırlanmıştır. Yazarın izni olmadan kopyalanamaz, çoğaltılamaz,
+  başka bir adreste yayımlanamaz veya değiştirilerek dağıtılamaz.
+  Dosya: weather-hava-durumu.html
+  KORUMA-KALKANI-v1
+  ============================================================
+-->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#4A90E2">
+<title>3. Sınıf İngilizce - Weather (Hava Durumu)</title>
+<style>
+  :root{--primary:#4A90E2;--secondary:#50E3C2;--accent:#FF6B6B;--bg:#F0F4F8;--card-bg:#fff;--text:#2C3E50;--success:#2ECC71;--err:#dc2626}
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);padding:14px;padding-top:56px;max-width:920px;margin:0 auto;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .back-btn{position:fixed;top:10px;left:10px;z-index:9999;background:#2563EB;color:#fff;font:bold 13px -apple-system,Segoe UI,Roboto,Arial,sans-serif;text-decoration:none;padding:8px 14px;border-radius:20px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+  .hero{background:linear-gradient(135deg,#2563EB,#38BDF8);color:#fff;border-radius:20px;padding:20px 18px;text-align:center;box-shadow:0 8px 20px rgba(37,99,235,.22);margin-bottom:14px}
+  .hero h1{font-size:1.55rem;font-weight:800;margin-bottom:4px}
+  .hero p{font-size:.92rem;opacity:.95}
+  .student-bar{background:#fff;border:2px solid #FACC15;border-radius:16px;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px;box-shadow:0 4px 12px rgba(250,204,21,.14)}
+  .student-bar label{font-weight:800;color:#713F12;font-size:.92rem;white-space:nowrap}
+  .student-bar input{flex:1;min-width:180px;border:2px solid #FDE047;border-radius:12px;padding:9px 14px;font-size:.95rem;font-weight:600;outline:none;text-align:center;color:var(--text)}
+  .student-bar input:focus{border-color:#2563EB}
+  .send-btn{border:none;background:#2563EB;color:#fff;padding:10px 18px;border-radius:12px;font-weight:800;font-size:.9rem;cursor:pointer;box-shadow:0 3px 8px rgba(37,99,235,.25)}
+  .send-btn:hover{background:#1D4ED8}
+  .durum{width:100%;text-align:center;font-size:.86rem;font-weight:700;color:#15803D}
+  .score-bar{background:#fff;border-radius:14px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+  .score-total{font-size:1.05rem;font-weight:800}
+  .score-total b{color:#2563EB}
+  .reset-btn{border:none;background:#E2E8F0;color:#334155;padding:7px 14px;border-radius:10px;font-weight:700;font-size:.84rem;cursor:pointer}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:12px;-webkit-overflow-scrolling:touch}
+  .tab{flex-shrink:0;border:2px solid #93C5FD;background:#fff;color:#1D4ED8;padding:8px 14px;border-radius:999px;font-size:.86rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .tab.active{background:#2563EB;color:#fff;border-color:#2563EB;box-shadow:0 4px 10px rgba(37,99,235,.28)}
+  .tab .pts{font-size:.72rem;background:#EFF6FF;color:#1D4ED8;padding:2px 6px;border-radius:10px;font-weight:800}
+  .tab.active .pts{background:rgba(255,255,255,.24);color:#fff}
+  .card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 6px 20px rgba(15,23,42,.06);margin-bottom:16px}
+  .panel{display:none}
+  .panel.active{display:block;animation:fadeIn .2s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+  .sec-title{text-align:center;color:#1D4ED8;font-size:1.15rem;font-weight:800;padding-bottom:10px;margin-bottom:14px;border-bottom:2px dashed #FDE68A}
+  .sub-badge{text-align:center;font-size:.88rem;font-weight:700;color:#64748B;margin-bottom:12px}
+  .q-banner{background:#EFF6FF;border:1.5px solid #BFDBFE;color:#1E40AF;border-radius:12px;padding:8px 12px;text-align:center;font-weight:800;font-size:.94rem;margin-bottom:12px}
+  .qa-ref{background:#F0F9FF;border:1.5px solid #BAE6FD;border-radius:14px;padding:12px;margin-bottom:14px;font-size:.92rem;line-height:1.7}
+  .vocab-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(max-width:560px){.vocab-list{grid-template-columns:1fr}}
+  .vocab-item{border:1.5px solid #CBD5E1;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:#F8FAFC}
+  .vocab-item:hover{background:#EFF6FF;border-color:#60A5FA}
+  .vocab-en{font-weight:800;color:#1D4ED8;font-size:1.02rem}
+  .vocab-tr{font-size:.86rem;color:#475569;font-weight:600;margin-top:2px}
+  .audio-dot{width:38px;height:38px;border-radius:50%;background:#3B82F6;color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-size:1.05rem;cursor:pointer;flex-shrink:0}
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:660px;margin:0 auto}
+  .m-col{display:flex;flex-direction:column;gap:8px}
+  .m-btn{border:2px solid #CBD5E1;background:#fff;border-radius:12px;padding:11px;font-weight:700;font-size:.92rem;cursor:pointer;color:var(--text)}
+  .m-btn.selected{background:#DBEAFE;border-color:#2563EB;color:#1D4ED8}
+  .m-btn.matched{background:#DCFCE7;border-color:#16A34A;color:#15803D;cursor:default}
+  .m-btn.wrong{background:#FEE2E2;border-color:#DC2626}
+  .build-target{text-align:center;font-size:1.15rem;font-weight:800;margin-bottom:10px}
+  .drop-zone{min-height:54px;border:2px dashed #93C5FD;border-radius:14px;background:#F8FAFC;padding:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:12px}
+  .word-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+  .w-chip{border:2px solid #BFDBFE;background:#EFF6FF;color:#1D4ED8;padding:8px 14px;border-radius:20px;font-weight:800;cursor:pointer}
+  .w-chip.used{opacity:.35;pointer-events:none}
+  .act-btn{border:none;background:#2563EB;color:#fff;padding:10px 20px;border-radius:20px;font-weight:800;font-size:.92rem;cursor:pointer}
+  .act-btn.sec{background:#64748B}
+  .fb{text-align:center;min-height:26px;font-weight:800;margin-top:10px;font-size:.96rem}
+  .fb.ok{color:#16A34A}
+  .fb.err{color:#DC2626}
+  .q-big{text-align:center;font-size:3.4rem;margin:6px 0}
+  .q-text{text-align:center;font-size:1.12rem;font-weight:800;margin-bottom:12px}
+  .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:520px;margin:0 auto}
+  @media(max-width:480px){.opts{grid-template-columns:1fr}}
+  .opt-btn{border:2px solid #CBD5E1;background:#fff;color:var(--text);padding:12px;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer}
+  .opt-btn.correct{background:#DCFCE7;border-color:#16A34A;color:#15803D}
+  .opt-btn.wrong{background:#FEE2E2;border-color:#DC2626;color:#B91C1C}
+  .type-input{display:block;margin:12px auto;width:100%;max-width:300px;border:2px solid #93C5FD;border-radius:12px;padding:10px 14px;font-size:1.15rem;font-weight:800;text-align:center;outline:none}
+  .puzzle-word{text-align:center;font-size:1.7rem;font-weight:900;letter-spacing:3px;color:#1D4ED8;margin:10px 0}
+  .ws-grid{display:grid;grid-template-columns:repeat(8,36px);gap:4px;justify-content:center;margin:12px auto}
+  .ws-cell{width:36px;height:36px;border:1.5px solid #CBD5E1;border-radius:8px;background:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none}
+  .ws-cell.sel{background:#FDE047;border-color:#CA8A04}
+  .ws-cell.found{background:#86EFAC;border-color:#16A34A;color:#14532D}
+  .ws-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+  .ws-tag{padding:4px 10px;border-radius:14px;font-size:.82rem;font-weight:800;background:#F1F5F9;color:#334155}
+  .ws-tag.done{background:#DCFCE7;color:#15803D;text-decoration:line-through}
+  .wheel-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .wheel-box{position:relative;width:260px;height:260px;cursor:grab;touch-action:none;user-select:none}
+  .wheel-box:active{cursor:grabbing}
+  .wheel-ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #DC2626;z-index:5;pointer-events:none}
+  #wheelSvg{width:260px;height:260px;display:block;will-change:transform}
+  .wheel-q{background:#EFF6FF;border:2px solid #93C5FD;border-radius:14px;padding:14px;text-align:center;width:100%;max-width:500px}
+  footer{text-align:center;padding:14px 10px 24px;font:bold 13px -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#6B7787;line-height:1.6}
+</style>
+<script>
+/* KORUMA-KALKANI-v1 — Burhan DENİZ, Ali Kuşçu İlkokulu 3-G */
+(function(){
+  try{ console.log('%c© 2026 Burhan DENİZ — Ali Kuşçu İlkokulu 3-G Sınıfı','color:#2563EB;font-weight:bold;font-size:13px;'); }catch(e){}
+  var ALLOWED=["burhandeniz1974-sketch.github.io","burhandeniz21.github.io"];
+  function toast(msg,ms){
+    try{
+      var t=document.createElement('div'); t.textContent=msg;
+      t.style.cssText='position:fixed;left:10px;right:10px;bottom:14px;z-index:99999;background:#1F2A37;color:#fff;padding:10px 14px;border-radius:10px;font:13px/1.4 -apple-system,Segoe UI,Roboto,Arial,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.25);text-align:center;pointer-events:none;';
+      document.body.appendChild(t);
+      setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, ms||2600);
+    }catch(e){}
+  }
+  document.addEventListener('contextmenu',function(){ toast('© Burhan DENİZ — Ali Kuşçu İlkokulu 3-G Sınıfı için hazırlanmıştır.'); });
+  function checkDomain(){
+    var h=location.hostname,p=location.protocol;
+    if(p==='file:'||h===''||h==='localhost'||h==='127.0.0.1')return;
+    var ok=false;
+    for(var i=0;i<ALLOWED.length;i++){ if(h===ALLOWED[i]||h.slice(-(ALLOWED[i].length+1))==='.'+ALLOWED[i]){ ok=true;break; } }
+    if(ok)return;
+    var note=document.createElement('div');
+    note.textContent='ⓘ Bu içerik Burhan DENİZ tarafından hazırlanmıştır ve aslen '+(ALLOWED[0]||'orijinal site')+' adresinde yayınlanmaktadır.';
+    note.style.cssText='margin-top:10px;padding:8px 12px;border-top:1px solid #D7DEE8;color:#6B7787;font:12px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;text-align:center;';
+    document.addEventListener('DOMContentLoaded',function(){ document.body.appendChild(note); });
+  }
+  checkDomain();
+})();
+</script>
+</head>
+<body>
+<a href="ingilizce.html" class="back-btn">← İngilizce</a>
+
+<div class="hero">
+  <h1>Weather (Hava Durumu) 🌤️</h1>
+  <p>3. Sınıf İngilizce – 6 Hava Durumu, Soru Kalıpları ve Çarkıfelek (100 Puan)</p>
+</div>
+
+<div class="student-bar">
+  <label for="studentName">👤 Adın Soyadın:</label>
+  <input type="text" id="studentName" placeholder="Adını ve soyadını yaz" autocomplete="name">
+  <button class="send-btn" id="sonucGonderBtn" type="button" onclick="submitScore()">📤 Sonucu Gönder</button>
+  <span class="durum" id="sonucDurum"></span>
+</div>
+
+<div class="score-bar">
+  <span class="score-total">⭐ Toplam: <b id="totalScore">0</b> / 100</span>
+  <button class="reset-btn" id="reset-score" type="button" onclick="resetAll()">Puanları Sıfırla</button>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="openTab('cards',this)">📖 Ezber Kartı</button>
+  <button class="tab" onclick="openTab('match',this)">1. Eşleştirme <span class="pts" id="p-match">0/12</span></button>
+  <button class="tab" onclick="openTab('build',this)">2. İfade Kur <span class="pts" id="p-build">0/12</span></button>
+  <button class="tab" onclick="openTab('choose',this)">3. Doğru Kelime <span class="pts" id="p-choose">0/12</span></button>
+  <button class="tab" onclick="openTab('write',this)">4. Yazma <span class="pts" id="p-write">0/12</span></button>
+  <button class="tab" onclick="openTab('listen',this)">5. Dinle <span class="pts" id="p-listen">0/12</span></button>
+  <button class="tab" onclick="openTab('missing',this)">6. Eksik Harf <span class="pts" id="p-missing">0/12</span></button>
+  <button class="tab" onclick="openTab('hunt',this)">7. Kelime Avı <span class="pts" id="p-hunt">0/12</span></button>
+  <button class="tab" onclick="openTab('wheel',this)">8. Çarkıfelek <span class="pts" id="p-wheel">0/16</span></button>
+</div>
+
+<div class="card">
+  <div id="tab-cards" class="panel active">
+    <div class="sec-title">Weather – Hava Durumu (🔊 dokun ve dinle)</div>
+    <div class="qa-ref">
+      <div><b>① How is the weather?</b> (Hava nasıl?) → <b>It is foggy.</b> (Hava sisli.) <button class="act-btn" style="padding:3px 10px;font-size:.78rem;" onclick="speak('How is the weather? It is foggy.')">🔊</button></div>
+      <div><b>② What is the weather like?</b> (Hava nasıl?) → <b>It is rainy.</b> (Hava yağmurlu.) <button class="act-btn" style="padding:3px 10px;font-size:.78rem;" onclick="speak('What is the weather like? It is rainy.')">🔊</button></div>
+    </div>
+    <div class="vocab-list" id="vocabList"></div>
+  </div>
+
+  <div id="tab-match" class="panel">
+    <div class="sec-title">1. Eşleştirme (12 Puan)</div>
+    <div class="q-banner">❓ How is the weather? / What is the weather like?</div>
+    <div class="sub-badge">Önce İngilizce cümleye, sonra Türkçe karşılığına dokun.</div>
+    <div class="match-grid"><div class="m-col" id="mEn"></div><div class="m-col" id="mTr"></div></div>
+    <div class="fb" id="mFb"></div>
+  </div>
+
+  <div id="tab-build" class="panel">
+    <div class="sec-title">2. İfade Kur (12 Puan)</div>
+    <div class="sub-badge">Kelimelere sırayla tıklayarak soru veya cevap cümlesini kur (<span id="bIdx">1</span>/6).</div>
+    <div class="build-target" id="bTarget"></div>
+    <div class="drop-zone" id="bDrop"></div>
+    <div class="word-bank" id="bBank"></div>
+    <div style="text-align:center;display:flex;gap:8px;justify-content:center;">
+      <button class="act-btn" onclick="checkBuild()">Kontrol Et</button>
+      <button class="act-btn sec" onclick="renderBuild()">Temizle</button>
+    </div>
+    <div class="fb" id="bFb"></div>
+  </div>
+
+  <div id="tab-choose" class="panel">
+    <div class="sec-title">3. Doğru Kelime (12 Puan)</div>
+    <div class="sub-badge">Soru cümlesini oku, görsele bak ve doğru cevabı seç (<span id="cIdx">1</span>/6).</div>
+    <div class="q-banner" id="cPrompt"></div>
+    <div class="q-big" id="cEmoji"></div>
+    <div class="opts" id="cOpts"></div>
+    <div class="fb" id="cFb"></div>
+  </div>
+
+  <div id="tab-write" class="panel">
+    <div class="sec-title">4. Yazma (12 Puan)</div>
+    <div class="q-banner" id="wAsk"></div>
+    <div class="sub-badge">Soruyu görsele göre cevapla (sadece hava durumu kelimesini yaz, <span id="wIdx">1</span>/6).</div>
+    <div class="q-big" id="wEmoji"></div>
+    <div class="q-text" id="wTr"></div>
+    <input type="text" class="type-input" id="wInput" placeholder="Örn: sunny" autocomplete="off">
+    <div style="text-align:center;"><button class="act-btn" onclick="checkWrite()">Kontrol Et</button></div>
+    <div class="fb" id="wFb"></div>
+  </div>
+
+  <div id="tab-listen" class="panel">
+    <div class="sec-title">5. Dinle ve Bul (12 Puan)</div>
+    <div class="q-banner" id="lAsk"></div>
+    <div class="sub-badge">Soru ve cevabı dinle, doğru hava durumunu seç (<span id="lIdx">1</span>/6).</div>
+    <div style="text-align:center;margin:12px 0;"><button class="act-btn" onclick="speakListen()">🔊 Sesi Dinle</button></div>
+    <div class="opts" id="lOpts"></div>
+    <div class="fb" id="lFb"></div>
+  </div>
+
+  <div id="tab-missing" class="panel">
+    <div class="sec-title">6. Eksik Harf (12 Puan)</div>
+    <div class="q-banner" id="msAsk"></div>
+    <div class="sub-badge">Eksik harfleri tamamlayarak hava durumu kelimesini yaz (<span id="msIdx">1</span>/6).</div>
+    <div class="q-big" id="msEmoji"></div>
+    <div class="puzzle-word" id="msWord"></div>
+    <input type="text" class="type-input" id="msInput" placeholder="Tam kelimeyi yaz..." autocomplete="off">
+    <div style="text-align:center;"><button class="act-btn" onclick="checkMissing()">Kontrol Et</button></div>
+    <div class="fb" id="msFb"></div>
+  </div>
+
+  <div id="tab-hunt" class="panel">
+    <div class="sec-title">7. Kelime Avı (12 Puan)</div>
+    <div class="q-banner">❓ How is the weather? / What is the weather like? — Tablodaki 6 cevabı bul!</div>
+    <div class="sub-badge">Harflere sırayla tıklayarak 6 hava durumu kelimesini işaretle.</div>
+    <div class="ws-grid" id="wsGrid"></div>
+    <div class="ws-tags" id="wsTags"></div>
+    <div class="fb" id="hFb"></div>
+  </div>
+
+  <div id="tab-wheel" class="panel">
+    <div class="sec-title">8. Çarkıfelek (16 Puan)</div>
+    <div class="sub-badge">Çarkı <b>elinle / fareyle tutup çevirebilir</b> ya da butona basabilirsin! (Her doğru +4 puan, en fazla 16)</div>
+    <div class="wheel-wrap">
+      <div class="wheel-box" id="wheelBox" title="Fareyle veya parmağınla tutup çevir">
+        <div class="wheel-ptr"></div>
+        <svg id="wheelSvg" viewBox="0 0 260 260"></svg>
+      </div>
+      <button class="act-btn" onclick="spinWheel()">🎡 Çarkı Çevir</button>
+      <div class="wheel-q" id="whQ" style="display:none;">
+        <div class="q-banner" id="whAsk" style="margin-bottom:8px;"></div>
+        <div class="q-text" id="whPrompt"></div>
+        <div class="opts" id="whOpts"></div>
+      </div>
+      <div class="fb" id="whFb"></div>
+    </div>
+  </div>
+</div>
+
+<footer>Ali Kuşçu İlkokulu · 3-G Sınıfı<br>Hazırlayan: Burhan DENİZ</footer>
+
+<script>
+const ACT_ID = 'weather-hava-durumu';
+const ITEMS = [
+  { key:"sunny",  en:"Sunny",  tr:"Güneşli",  emoji:"☀️", sent:"It is sunny.",  mask:"It is S_N_Y." },
+  { key:"cloudy", en:"Cloudy", tr:"Bulutlu",  emoji:"☁️", sent:"It is cloudy.", mask:"It is C_O_DY." },
+  { key:"rainy",  en:"Rainy",  tr:"Yağmurlu", emoji:"🌧️", sent:"It is rainy.",  mask:"It is R_I_Y." },
+  { key:"snowy",  en:"Snowy",  tr:"Karlı",    emoji:"❄️", sent:"It is snowy.",  mask:"It is S_O_Y." },
+  { key:"windy",  en:"Windy",  tr:"Rüzgarlı", emoji:"💨", sent:"It is windy.",  mask:"It is W_N_Y." },
+  { key:"foggy",  en:"Foggy",  tr:"Sisli",    emoji:"🌫️", sent:"It is foggy.",  mask:"It is F_G_Y." }
+];
+const QUESTIONS = ["How is the weather?", "What is the weather like?"];
+const BUILD_TASKS = [
+  { tr:"Hava nasıl? (1. kalıp)", words:["How","is","the","weather?"], ans:"How is the weather?" },
+  { tr:"Hava sisli.", words:["It","is","foggy."], ans:"It is foggy." },
+  { tr:"Hava nasıl? (2. kalıp)", words:["What","is","the","weather","like?"], ans:"What is the weather like?" },
+  { tr:"Hava yağmurlu.", words:["It","is","rainy."], ans:"It is rainy." },
+  { tr:"Hava güneşli.", words:["It","is","sunny."], ans:"It is sunny." },
+  { tr:"Hava karlı.", words:["It","is","snowy."], ans:"It is snowy." }
+];
+
+let scores = { match:0, build:0, choose:0, write:0, listen:0, missing:0, hunt:0, wheel:0 };
+const MAX_PTS = { match:12, build:12, choose:12, write:12, listen:12, missing:12, hunt:12, wheel:16 };
+
+// Ana sayfa öğrenci adı senkronizasyonu
+const nameInput = document.getElementById('studentName');
+try { nameInput.value = localStorage.getItem('ogrenci_ad_soyad') || ''; } catch(e){}
+nameInput.addEventListener('input', ()=>{ try { localStorage.setItem('ogrenci_ad_soyad', nameInput.value.trim()); } catch(e){} });
+
+function markCompleted(){
+  try{
+    const done = JSON.parse(localStorage.getItem('3g_completed_activities') || '[]');
+    if(!done.includes(ACT_ID)){ done.push(ACT_ID); localStorage.setItem('3g_completed_activities', JSON.stringify(done)); }
+  }catch(e){}
+}
+
+function shuffle(a){ return [...a].sort(()=>Math.random()-0.5); }
+function speak(txt){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang='en-US'; u.rate=0.85;
+  speechSynthesis.speak(u);
+}
+function addScore(k, val){
+  scores[k] = Math.min(MAX_PTS[k], scores[k] + val);
+  updateUI();
+}
+function updateUI(){
+  let total=0;
+  for(const k in scores){ total+=scores[k]; document.getElementById('p-'+k).textContent=`${scores[k]}/${MAX_PTS[k]}`; }
+  document.getElementById('totalScore').textContent=total;
+  if(total>=100) markCompleted();
+}
+function openTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='listen' && !lStarted){ lStarted=true; speakListen(); }
+}
+function resetAll(){
+  if(!confirm('Tüm puanlar sıfırlansın mı?')) return;
+  for(const k in scores) scores[k]=0;
+  document.getElementById('sonucDurum').textContent='';
+  updateUI(); initAll();
+}
+function submitScore(){
+  const name=nameInput.value.trim();
+  const total=document.getElementById('totalScore').textContent;
+  if(!name){ alert('Lütfen önce adını ve soyadını yaz!'); nameInput.focus(); return; }
+  markCompleted();
+  document.getElementById('sonucDurum').textContent=`✅ ${name} – ${total} / 100 puan kaydedildi (Tamamlandı olarak işaretlendi).`;
+}
+
+function initCards(){
+  const box=document.getElementById('vocabList'); box.innerHTML='';
+  ITEMS.forEach((it,i)=>{
+    const q=QUESTIONS[i%2];
+    const d=document.createElement('div'); d.className='vocab-item';
+    d.innerHTML=`<div><div class="vocab-en">${i+1}. ${it.emoji} ${it.en} — ${it.sent}</div><div class="vocab-tr">${q} → ${it.tr}</div></div><button class="audio-dot">🔊</button>`;
+    d.onclick=()=>speak(q+' '+it.sent);
+    box.appendChild(d);
+  });
+}
+
+let mSelEn=null, mDone=0;
+function initMatch(){
+  mSelEn=null; mDone=0; document.getElementById('mFb').textContent='';
+  const enCol=document.getElementById('mEn'), trCol=document.getElementById('mTr');
+  enCol.innerHTML=''; trCol.innerHTML='';
+  shuffle(ITEMS).forEach(it=>{
+    const b=document.createElement('button'); b.className='m-btn'; b.textContent=`${it.emoji} ${it.sent}`; b.dataset.k=it.key;
+    b.onclick=()=>{
+      if(b.classList.contains('matched')) return;
+      document.querySelectorAll('#mEn .m-btn').forEach(x=>x.classList.remove('selected'));
+      b.classList.add('selected'); mSelEn=b; speak(it.sent);
+    };
+    enCol.appendChild(b);
+  });
+  shuffle(ITEMS).forEach(it=>{
+    const b=document.createElement('button'); b.className='m-btn'; b.textContent=`Hava ${it.tr.toLowerCase()}.`; b.dataset.k=it.key;
+    b.onclick=()=>{
+      if(!mSelEn || b.classList.contains('matched')) return;
+      if(mSelEn.dataset.k===b.dataset.k){
+        mSelEn.classList.remove('selected'); mSelEn.classList.add('matched'); b.classList.add('matched'); mSelEn=null; mDone++;
+        addScore('match',2);
+        document.getElementById('mFb').className='fb ok';
+        document.getElementById('mFb').textContent=mDone===6?'🎉 Hepsini eşleştirdin! (12/12)':'✅ Doğru eşleştirme! (+2 puan)';
+      } else {
+        b.classList.add('wrong'); setTimeout(()=>b.classList.remove('wrong'),400);
+        document.getElementById('mFb').className='fb err'; document.getElementById('mFb').textContent='❌ Tekrar dene!';
+      }
+    };
+    trCol.appendChild(b);
+  });
+}
+
+let bIdx=0, bChosen=[];
+function renderBuild(){
+  if(bIdx>=BUILD_TASKS.length){
+    document.getElementById('bTarget').textContent='🎉 Tüm soru ve cevap cümlelerini kurdun!';
+    document.getElementById('bDrop').innerHTML=''; document.getElementById('bBank').innerHTML=''; return;
+  }
+  const t=BUILD_TASKS[bIdx]; bChosen=[];
+  document.getElementById('bIdx').textContent=bIdx+1;
+  document.getElementById('bTarget').textContent=`"${t.tr}"`;
+  document.getElementById('bDrop').innerHTML=''; document.getElementById('bFb').textContent='';
+  const bank=document.getElementById('bBank'); bank.innerHTML='';
+  shuffle(t.words).forEach(w=>{
+    const c=document.createElement('button'); c.className='w-chip'; c.textContent=w;
+    c.onclick=()=>{
+      if(c.classList.contains('used')) return;
+      c.classList.add('used'); bChosen.push(w);
+      const sp=document.createElement('span'); sp.className='w-chip'; sp.textContent=w;
+      document.getElementById('bDrop').appendChild(sp);
+    };
+    bank.appendChild(c);
+  });
+}
+function checkBuild(){
+  if(bIdx>=BUILD_TASKS.length) return;
+  const t=BUILD_TASKS[bIdx], fb=document.getElementById('bFb');
+  if(bChosen.join(' ')===t.ans){
+    speak(t.ans); addScore('build',2); fb.className='fb ok'; fb.textContent='✅ Harika! (+2 puan)';
+    bIdx++; setTimeout(renderBuild,700);
+  } else { fb.className='fb err'; fb.textContent='❌ Sıralamayı kontrol edip tekrar dene.'; }
+}
+
+let cIdx=0, cOrder=[];
+function renderChoose(){
+  if(cIdx>=cOrder.length){
+    document.getElementById('cPrompt').textContent='🎉 Etkinlik tamamlandı!';
+    document.getElementById('cEmoji').textContent='🏆'; document.getElementById('cOpts').innerHTML=''; return;
+  }
+  const t=cOrder[cIdx];
+  document.getElementById('cIdx').textContent=cIdx+1;
+  document.getElementById('cEmoji').textContent=t.emoji;
+  document.getElementById('cPrompt').textContent='❓ '+QUESTIONS[cIdx%2];
+  document.getElementById('cFb').textContent='';
+  const box=document.getElementById('cOpts'); box.innerHTML='';
+  shuffle([t,...shuffle(ITEMS.filter(x=>x.key!==t.key)).slice(0,3)]).forEach(o=>{
+    const b=document.createElement('button'); b.className='opt-btn'; b.textContent=o.sent;
+    b.onclick=()=>{
+      if(o.key===t.key){
+        b.classList.add('correct'); speak(t.sent); addScore('choose',2);
+        document.getElementById('cFb').className='fb ok'; document.getElementById('cFb').textContent='✅ Doğru! (+2 puan)';
+        cIdx++; setTimeout(renderChoose,700);
+      } else {
+        b.classList.add('wrong'); document.getElementById('cFb').className='fb err'; document.getElementById('cFb').textContent=`❌ Doğrusu: ${t.sent}`;
+      }
+    };
+    box.appendChild(b);
+  });
+}
+
+let wIdx=0, wOrder=[];
+function renderWrite(){
+  if(wIdx>=wOrder.length){
+    document.getElementById('wTr').textContent='🎉 Tüm kelimeleri yazdın!';
+    document.getElementById('wEmoji').textContent='🏆'; document.getElementById('wInput').style.display='none'; return;
+  }
+  const t=wOrder[wIdx];
+  document.getElementById('wAsk').textContent='❓ '+QUESTIONS[wIdx%2];
+  document.getElementById('wInput').style.display='block'; document.getElementById('wInput').value='';
+  document.getElementById('wIdx').textContent=wIdx+1;
+  document.getElementById('wEmoji').textContent=t.emoji;
+  document.getElementById('wTr').textContent=`It is ______. (${t.tr})`;
+  document.getElementById('wFb').textContent='';
+}
+function checkWrite(){
+  if(wIdx>=wOrder.length) return;
+  const val=document.getElementById('wInput').value.trim().toLowerCase();
+  const t=wOrder[wIdx], fb=document.getElementById('wFb');
+  if(val===t.key){
+    speak(t.sent); addScore('write',2); fb.className='fb ok'; fb.textContent=`✅ Harika! "${t.sent}" (+2 puan)`;
+    wIdx++; setTimeout(renderWrite,700);
+  } else { fb.className='fb err'; fb.textContent=`❌ İpucu: ${t.en[0]}... (${t.en.length} harf)`; }
+}
+
+let lStarted=false, lIdx=0, lOrder=[];
+function speakListen(){ if(lOrder[lIdx]) speak(QUESTIONS[lIdx%2]+' '+lOrder[lIdx].sent); }
+function renderListen(){
+  if(lIdx>=lOrder.length){
+    document.getElementById('lOpts').innerHTML='<div style="grid-column:1/-1;text-align:center;font-weight:800;color:#15803d;">🎉 Dinleme etkinliği tamamlandı!</div>'; return;
+  }
+  const t=lOrder[lIdx];
+  document.getElementById('lAsk').textContent='❓ '+QUESTIONS[lIdx%2];
+  document.getElementById('lIdx').textContent=lIdx+1;
+  document.getElementById('lFb').textContent='';
+  const box=document.getElementById('lOpts'); box.innerHTML='';
+  shuffle([t,...shuffle(ITEMS.filter(x=>x.key!==t.key)).slice(0,3)]).forEach(o=>{
+    const b=document.createElement('button'); b.className='opt-btn'; b.textContent=`${o.emoji} ${o.tr}`;
+    b.onclick=()=>{
+      if(o.key===t.key){
+        b.classList.add('correct'); addScore('listen',2);
+        document.getElementById('lFb').className='fb ok'; document.getElementById('lFb').textContent=`✅ Doğru! "${t.sent}" (+2 puan)`;
+        lIdx++; setTimeout(()=>{ renderListen(); speakListen(); },800);
+      } else {
+        b.classList.add('wrong'); document.getElementById('lFb').className='fb err'; document.getElementById('lFb').textContent='❌ Tekrar dinle!';
+      }
+    };
+    box.appendChild(b);
+  });
+}
+
+let msIdx=0, msOrder=[];
+function renderMissing(){
+  if(msIdx>=msOrder.length){
+    document.getElementById('msWord').textContent='🏆 BİTTİ'; document.getElementById('msInput').style.display='none'; return;
+  }
+  const t=msOrder[msIdx];
+  document.getElementById('msAsk').textContent='❓ '+QUESTIONS[msIdx%2];
+  document.getElementById('msInput').style.display='block'; document.getElementById('msInput').value='';
+  document.getElementById('msIdx').textContent=msIdx+1;
+  document.getElementById('msEmoji').textContent=t.emoji;
+  document.getElementById('msWord').textContent=t.mask;
+  document.getElementById('msFb').textContent='';
+}
+function checkMissing(){
+  if(msIdx>=msOrder.length) return;
+  const val=document.getElementById('msInput').value.trim().toLowerCase();
+  const t=msOrder[msIdx], fb=document.getElementById('msFb');
+  if(val===t.key){
+    speak(t.sent); addScore('missing',2); fb.className='fb ok'; fb.textContent=`✅ Doğru! "${t.sent}" (+2 puan)`;
+    msIdx++; setTimeout(renderMissing,700);
+  } else { fb.className='fb err'; fb.textContent='❌ Eksik harfleri kontrol et!'; }
+}
+
+const WS_WORDS=[
+  {key:"sunny",text:"SUNNY",r:0,c:0,dr:0,dc:1},
+  {key:"cloudy",text:"CLOUDY",r:1,c:1,dr:0,dc:1},
+  {key:"rainy",text:"RAINY",r:2,c:0,dr:0,dc:1},
+  {key:"snowy",text:"SNOWY",r:3,c:2,dr:0,dc:1},
+  {key:"windy",text:"WINDY",r:5,c:1,dr:0,dc:1},
+  {key:"foggy",text:"FOGGY",r:6,c:3,dr:0,dc:1}
+];
+let wsFound=new Set(), wsSel=[];
+function initHunt(){
+  wsFound=new Set(); wsSel=[]; document.getElementById('hFb').textContent='';
+  const grid=Array.from({length:8},()=>Array.from({length:8},()=>String.fromCharCode(65+Math.floor(Math.random()*26))));
+  WS_WORDS.forEach(w=>{ for(let i=0;i<w.text.length;i++) grid[w.r+i*w.dr][w.c+i*w.dc]=w.text[i]; });
+  const el=document.getElementById('wsGrid'); el.innerHTML='';
+  for(let r=0;r<8;r++){
+    for(let c=0;c<8;c++){
+      const cell=document.createElement('div'); cell.className='ws-cell'; cell.textContent=grid[r][c]; cell.dataset.r=r; cell.dataset.c=c;
+      cell.onclick=()=>{
+        if(cell.classList.contains('found')) return;
+        cell.classList.toggle('sel');
+        const id=`${r},${c}`;
+        if(wsSel.includes(id)) wsSel=wsSel.filter(x=>x!==id); else wsSel.push(id);
+        checkHunt();
+      };
+      el.appendChild(cell);
+    }
+  }
+  const tags=document.getElementById('wsTags'); tags.innerHTML='';
+  WS_WORDS.forEach(w=>{ const sp=document.createElement('span'); sp.className='ws-tag'; sp.id='wt-'+w.key; sp.textContent=w.text; tags.appendChild(sp); });
+}
+function checkHunt(){
+  WS_WORDS.forEach(w=>{
+    if(wsFound.has(w.key)) return;
+    const coords=Array.from({length:w.text.length},(_,i)=>`${w.r+i*w.dr},${w.c+i*w.dc}`);
+    if(coords.every(k=>wsSel.includes(k))){
+      wsFound.add(w.key);
+      coords.forEach(k=>{ const [r,c]=k.split(','); const cell=document.querySelector(`.ws-cell[data-r="${r}"][data-c="${c}"]`); cell.classList.remove('sel'); cell.classList.add('found'); });
+      wsSel=wsSel.filter(x=>!coords.includes(x));
+      document.getElementById('wt-'+w.key).classList.add('done');
+      addScore('hunt',2); speak('It is '+w.key);
+      document.getElementById('hFb').className='fb ok';
+      document.getElementById('hFb').textContent=wsFound.size===6?'🎉 Tüm kelimeleri buldun! (12/12)':`✅ "It is ${w.key}." bulundu! (+2 puan)`;
+    }
+  });
+}
+
+let whDeg=0, whActive=false, whDragging=false, whLastAngle=0, whVel=0, whLastTime=0;
+const W_COLORS=['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899'];
+function initWheel(){
+  const svg=document.getElementById('wheelSvg'); svg.innerHTML='';
+  const cx=130,cy=130,r=124,n=ITEMS.length,step=2*Math.PI/n;
+  ITEMS.forEach((it,i)=>{
+    const a1=i*step-Math.PI/2, a2=(i+1)*step-Math.PI/2;
+    const x1=cx+r*Math.cos(a1), y1=cy+r*Math.sin(a1), x2=cx+r*Math.cos(a2), y2=cy+r*Math.sin(a2);
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',`M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`);
+    path.setAttribute('fill',W_COLORS[i]); path.setAttribute('stroke','#fff'); path.setAttribute('stroke-width','2');
+    svg.appendChild(path);
+    const mid=a1+step/2, tx=cx+78*Math.cos(mid), ty=cy+78*Math.sin(mid);
+    const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x',tx); t.setAttribute('y',ty+5); t.setAttribute('text-anchor','middle');
+    t.setAttribute('fill','#fff'); t.setAttribute('font-size','13'); t.setAttribute('font-weight','bold');
+    t.textContent=it.en; svg.appendChild(t);
+  });
+  bindWheelDrag();
+}
+function getPointerAngle(e,el){ const rect=el.getBoundingClientRect(); return Math.atan2(e.clientY-(rect.top+rect.height/2), e.clientX-(rect.left+rect.width/2))*(180/Math.PI); }
+function getSelectedIndexFromDeg(deg){ return Math.floor((((360-(deg%360))+360)%360)/60)%ITEMS.length; }
+function showWheelQuestion(idx){
+  const it=ITEMS[idx], ask=QUESTIONS[Math.floor(Math.random()*2)];
+  document.getElementById('whQ').style.display='block';
+  document.getElementById('whAsk').textContent='❓ '+ask;
+  document.getElementById('whPrompt').textContent=`"${it.sent}" ne demek? ${it.emoji}`;
+  const box=document.getElementById('whOpts'); box.innerHTML=''; let answered=false;
+  shuffle([it,...shuffle(ITEMS.filter(x=>x.key!==it.key)).slice(0,3)]).forEach(o=>{
+    const b=document.createElement('button'); b.className='opt-btn'; b.textContent=`Hava ${o.tr.toLowerCase()}.`;
+    b.onclick=()=>{
+      if(answered) return;
+      if(o.key===it.key){ answered=true; b.classList.add('correct'); speak(ask+' '+it.sent); addScore('wheel',4); document.getElementById('whFb').className='fb ok'; document.getElementById('whFb').textContent='🎉 Harika! (+4 puan)'; }
+      else { b.classList.add('wrong'); document.getElementById('whFb').className='fb err'; document.getElementById('whFb').textContent=`❌ Doğrusu: Hava ${it.tr.toLowerCase()}.`; }
+    };
+    box.appendChild(b);
+  });
+}
+function bindWheelDrag(){
+  const box=document.getElementById('wheelBox'), svg=document.getElementById('wheelSvg');
+  box.onpointerdown=(e)=>{ if(whActive) return; whDragging=true; svg.style.transition='none'; whLastAngle=getPointerAngle(e,box); whLastTime=performance.now(); whVel=0; box.setPointerCapture(e.pointerId); };
+  box.onpointermove=(e)=>{
+    if(!whDragging) return;
+    const ang=getPointerAngle(e,box); let delta=ang-whLastAngle;
+    if(delta>180) delta-=360; if(delta<-180) delta+=360;
+    const now=performance.now(), dt=Math.max(1,now-whLastTime);
+    whVel=delta/dt; whDeg+=delta; svg.style.transform=`rotate(${whDeg}deg)`;
+    whLastAngle=ang; whLastTime=now;
+  };
+  const endDrag=()=>{
+    if(!whDragging) return;
+    whDragging=false; whActive=true;
+    document.getElementById('whQ').style.display='none'; document.getElementById('whFb').textContent='';
+    whDeg += Math.abs(whVel)>0.08 ? whVel*1200 : 360;
+    svg.style.transition='transform 2.4s cubic-bezier(.15,.75,.25,1)';
+    svg.style.transform=`rotate(${whDeg}deg)`;
+    setTimeout(()=>{ whActive=false; showWheelQuestion(getSelectedIndexFromDeg(whDeg)); },2450);
+  };
+  box.onpointerup=endDrag; box.onpointercancel=endDrag;
+}
+function spinWheel(){
+  if(whActive||whDragging) return; whActive=true;
+  document.getElementById('whQ').style.display='none'; document.getElementById('whFb').textContent='';
+  const idx=Math.floor(Math.random()*ITEMS.length), target=360-(idx*60+30), currentMod=((whDeg%360)+360)%360;
+  whDeg += 1440 + ((target-currentMod+360)%360);
+  const svg=document.getElementById('wheelSvg');
+  svg.style.transition='transform 3.2s cubic-bezier(.17,.67,.22,1)';
+  svg.style.transform=`rotate(${whDeg}deg)`;
+  setTimeout(()=>{ whActive=false; showWheelQuestion(idx); },3250);
+}
+
+function initAll(){
+  initCards(); initMatch();
+  bIdx=0; renderBuild();
+  cOrder=shuffle(ITEMS); cIdx=0; renderChoose();
+  wOrder=shuffle(ITEMS); wIdx=0; renderWrite();
+  lOrder=shuffle(ITEMS); lIdx=0; lStarted=false; renderListen();
+  msOrder=shuffle(ITEMS); msIdx=0; renderMissing();
+  initHunt(); initWheel();
+}
+initAll();
+</script>
+</body>
+</html>
