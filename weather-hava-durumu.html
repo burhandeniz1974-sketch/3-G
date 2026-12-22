@@ -82,18 +82,18 @@
   .opt-btn.wrong{background:#FEE2E2;border-color:#DC2626;color:#B91C1C}
   .type-input{display:block;margin:12px auto;width:100%;max-width:300px;border:2px solid #93C5FD;border-radius:12px;padding:10px 14px;font-size:1.15rem;font-weight:800;text-align:center;outline:none}
   .puzzle-word{text-align:center;font-size:1.7rem;font-weight:900;letter-spacing:3px;color:#1D4ED8;margin:10px 0}
-  .ws-grid{display:grid;grid-template-columns:repeat(8,36px);gap:4px;justify-content:center;margin:12px auto}
-  .ws-cell{width:36px;height:36px;border:1.5px solid #CBD5E1;border-radius:8px;background:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none}
+  .ws-grid{display:grid;grid-template-columns:repeat(8,36px);gap:4px;justify-content:center;margin:12px auto;touch-action:none;user-select:none;-webkit-user-select:none}
+  .ws-cell{width:36px;height:36px;border:1.5px solid #CBD5E1;border-radius:8px;background:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
   .ws-cell.sel{background:#FDE047;border-color:#CA8A04}
   .ws-cell.found{background:#86EFAC;border-color:#16A34A;color:#14532D}
   .ws-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
   .ws-tag{padding:4px 10px;border-radius:14px;font-size:.82rem;font-weight:800;background:#F1F5F9;color:#334155}
   .ws-tag.done{background:#DCFCE7;color:#15803D;text-decoration:line-through}
   .wheel-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
-  .wheel-box{position:relative;width:260px;height:260px;cursor:grab;touch-action:none;user-select:none}
+  .wheel-box{position:relative;width:320px;height:320px;max-width:92vw;cursor:grab;touch-action:none;user-select:none}
   .wheel-box:active{cursor:grabbing}
   .wheel-ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #DC2626;z-index:5;pointer-events:none}
-  #wheelSvg{width:260px;height:260px;display:block;will-change:transform}
+  #wheelSvg{width:100%;height:100%;display:block;will-change:transform}
   .wheel-q{background:#EFF6FF;border:2px solid #93C5FD;border-radius:14px;padding:14px;text-align:center;width:100%;max-width:500px}
   footer{text-align:center;padding:14px 10px 24px;font:bold 13px -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#6B7787;line-height:1.6}
 </style>
@@ -232,7 +232,7 @@
   <div id="tab-hunt" class="panel">
     <div class="sec-title">7. Kelime Avı (12 Puan)</div>
     <div class="q-banner">❓ How is the weather? / What is the weather like? — Tablodaki 6 cevabı bul!</div>
-    <div class="sub-badge">Harflere sırayla tıklayarak 6 hava durumu kelimesini işaretle.</div>
+    <div class="sub-badge">Kelimenin harflerini <b>parmağınla veya fareyle sürükleyerek</b> seç (6 hava durumu kelimesi).</div>
     <div class="ws-grid" id="wsGrid"></div>
     <div class="ws-tags" id="wsTags"></div>
     <div class="fb" id="hFb"></div>
@@ -240,11 +240,11 @@
 
   <div id="tab-wheel" class="panel">
     <div class="sec-title">8. Çarkıfelek (16 Puan)</div>
-    <div class="sub-badge">Çarkı <b>elinle / fareyle tutup çevirebilir</b> ya da butona basabilirsin! (Her doğru +4 puan, en fazla 16)</div>
+    <div class="sub-badge">Çarkı <b>elinle / fareyle tutup çevirebilir</b> ya da butona basabilirsin! (14 dilimli çark · Her doğru +4 puan, en fazla 16)</div>
     <div class="wheel-wrap">
       <div class="wheel-box" id="wheelBox" title="Fareyle veya parmağınla tutup çevir">
         <div class="wheel-ptr"></div>
-        <svg id="wheelSvg" viewBox="0 0 260 260"></svg>
+        <svg id="wheelSvg" viewBox="0 0 340 340"></svg>
       </div>
       <button class="act-btn" onclick="spinWheel()">🎡 Çarkı Çevir</button>
       <div class="wheel-q" id="whQ" style="display:none;">
@@ -515,96 +515,256 @@ const WS_WORDS=[
   {key:"windy",text:"WINDY",r:5,c:1,dr:0,dc:1},
   {key:"foggy",text:"FOGGY",r:6,c:3,dr:0,dc:1}
 ];
-let wsFound=new Set(), wsSel=[];
+let wsFound=new Set(), wsSel=[], wsDragging=false, wsDragCoords=[];
 function initHunt(){
-  wsFound=new Set(); wsSel=[]; document.getElementById('hFb').textContent='';
+  wsFound=new Set(); wsSel=[]; wsDragging=false; wsDragCoords=[];
+  document.getElementById('hFb').textContent='';
   const grid=Array.from({length:8},()=>Array.from({length:8},()=>String.fromCharCode(65+Math.floor(Math.random()*26))));
   WS_WORDS.forEach(w=>{ for(let i=0;i<w.text.length;i++) grid[w.r+i*w.dr][w.c+i*w.dc]=w.text[i]; });
   const el=document.getElementById('wsGrid'); el.innerHTML='';
   for(let r=0;r<8;r++){
     for(let c=0;c<8;c++){
-      const cell=document.createElement('div'); cell.className='ws-cell'; cell.textContent=grid[r][c]; cell.dataset.r=r; cell.dataset.c=c;
-      cell.onclick=()=>{
-        if(cell.classList.contains('found')) return;
-        cell.classList.toggle('sel');
-        const id=`${r},${c}`;
-        if(wsSel.includes(id)) wsSel=wsSel.filter(x=>x!==id); else wsSel.push(id);
-        checkHunt();
-      };
+      const cell=document.createElement('div');
+      cell.className='ws-cell';
+      cell.textContent=grid[r][c];
+      cell.dataset.r=r;
+      cell.dataset.c=c;
       el.appendChild(cell);
     }
   }
+  const addDragCell = (cell) => {
+    if(!cell || !cell.classList.contains('ws-cell') || cell.classList.contains('found')) return;
+    const id = `${cell.dataset.r},${cell.dataset.c}`;
+    if(!wsDragCoords.includes(id)){
+      wsDragCoords.push(id);
+      cell.classList.add('sel');
+    }
+  };
+  el.onpointerdown = (e) => {
+    const cell = e.target.closest('.ws-cell');
+    if(!cell || cell.classList.contains('found')) return;
+    e.preventDefault();
+    wsDragging = true;
+    document.querySelectorAll('.ws-cell.sel').forEach(x=>x.classList.remove('sel'));
+    wsDragCoords = [];
+    wsSel = [];
+    addDragCell(cell);
+    try { el.setPointerCapture(e.pointerId); } catch(err){}
+  };
+  el.onpointermove = (e) => {
+    if(!wsDragging) return;
+    const target = document.elementFromPoint(e.clientX, e.clientY);
+    if(target){
+      const cell = target.closest('.ws-cell');
+      if(cell && el.contains(cell)) addDragCell(cell);
+    }
+  };
+  const endWsDrag = () => {
+    if(!wsDragging) return;
+    wsDragging = false;
+    wsSel = wsDragCoords.slice();
+    const foundNow = checkHunt();
+    if(!foundNow){
+      if(wsSel.length >= 2){
+        const hfb = document.getElementById('hFb');
+        if(hfb){ hfb.className='fb err'; hfb.textContent='❌ Yanlış seçim, kelimenin harflerini sürükleyerek tekrar dene!'; }
+      }
+      setTimeout(()=>{
+        document.querySelectorAll('.ws-cell.sel').forEach(x=>x.classList.remove('sel'));
+        wsSel = []; wsDragCoords = [];
+      }, 320);
+    }
+  };
+  el.onpointerup = endWsDrag;
+  el.onpointercancel = endWsDrag;
+
   const tags=document.getElementById('wsTags'); tags.innerHTML='';
-  WS_WORDS.forEach(w=>{ const sp=document.createElement('span'); sp.className='ws-tag'; sp.id='wt-'+w.key; sp.textContent=w.text; tags.appendChild(sp); });
+  WS_WORDS.forEach(w=>{
+    const sp=document.createElement('span');
+    sp.className='ws-tag';
+    sp.id='wt-'+w.key;
+    sp.textContent=w.text;
+    sp.style.cursor='pointer';
+    sp.onclick=()=>speak(w.key);
+    tags.appendChild(sp);
+  });
 }
 function checkHunt(){
+  let matchedAny = false;
   WS_WORDS.forEach(w=>{
     if(wsFound.has(w.key)) return;
     const coords=Array.from({length:w.text.length},(_,i)=>`${w.r+i*w.dr},${w.c+i*w.dc}`);
-    if(coords.every(k=>wsSel.includes(k))){
+    const revCoords = coords.slice().reverse();
+    const isMatch = (wsSel.length===coords.length && (coords.every(k=>wsSel.includes(k)) || revCoords.every(k=>wsSel.includes(k)))) || coords.every(k=>wsSel.includes(k));
+    if(isMatch){
+      matchedAny = true;
       wsFound.add(w.key);
-      coords.forEach(k=>{ const [r,c]=k.split(','); const cell=document.querySelector(`.ws-cell[data-r="${r}"][data-c="${c}"]`); cell.classList.remove('sel'); cell.classList.add('found'); });
+      coords.forEach(k=>{
+        const [r,c]=k.split(',');
+        const cell=document.querySelector(`.ws-cell[data-r="${r}"][data-c="${c}"]`);
+        if(cell){ cell.classList.remove('sel'); cell.classList.add('found'); }
+      });
       wsSel=wsSel.filter(x=>!coords.includes(x));
+      wsDragCoords=[];
       document.getElementById('wt-'+w.key).classList.add('done');
       addScore('hunt',2); speak('It is '+w.key);
       document.getElementById('hFb').className='fb ok';
       document.getElementById('hFb').textContent=wsFound.size===6?'🎉 Tüm kelimeleri buldun! (12/12)':`✅ "It is ${w.key}." bulundu! (+2 puan)`;
     }
   });
+  return matchedAny;
 }
 
+const WHEEL_ITEMS = [
+  { key:"sunny",  text:"Sunny",                    label:"Sunny",                    tr:"Güneşli",        emoji:"☀️", say:"Sunny" },
+  { key:"cloudy", text:"Cloudy",                   label:"Cloudy",                   tr:"Bulutlu",        emoji:"☁️", say:"Cloudy" },
+  { key:"rainy",  text:"Rainy",                    label:"Rainy",                    tr:"Yağmurlu",       emoji:"🌧️", say:"Rainy" },
+  { key:"snowy",  text:"Snowy",                    label:"Snowy",                    tr:"Karlı",          emoji:"❄️", say:"Snowy" },
+  { key:"windy",  text:"Windy",                    label:"Windy",                    tr:"Rüzgarlı",       emoji:"💨", say:"Windy" },
+  { key:"foggy",  text:"Foggy",                    label:"Foggy",                    tr:"Sisli",          emoji:"🌫️", say:"Foggy" },
+  { key:"q1",     text:"How is the weather?",      label:"How is the weather?",      tr:"Hava nasıl?",    emoji:"❓", say:"How is the weather?" },
+  { key:"q2",     text:"What is the weather like?",label:"What is the weather like?",tr:"Hava nasıl?",    emoji:"❓", say:"What is the weather like?" },
+  { key:"s_fog",  text:"It is foggy.",             label:"It is foggy.",             tr:"Hava sisli.",    emoji:"🌫️", say:"It is foggy." },
+  { key:"s_rain", text:"It is rainy.",             label:"It is rainy.",             tr:"Hava yağmurlu.", emoji:"🌧️", say:"It is rainy." },
+  { key:"s_sun",  text:"It is sunny.",             label:"It is sunny.",             tr:"Hava güneşli.",  emoji:"☀️", say:"It is sunny." },
+  { key:"s_clo",  text:"It is cloudy.",            label:"It is cloudy.",            tr:"Hava bulutlu.",  emoji:"☁️", say:"It is cloudy." },
+  { key:"s_sno",  text:"It is snowy.",             label:"It is snowy.",             tr:"Hava karlı.",    emoji:"❄️", say:"It is snowy." },
+  { key:"s_win",  text:"It is windy.",             label:"It is windy.",             tr:"Hava rüzgarlı.", emoji:"💨", say:"It is windy." }
+];
+const W_COLORS = [
+  '#EF4444','#F97316','#F59E0B','#EAB308','#84CC16','#22C55E','#10B981',
+  '#14B8A6','#06B6D4','#0EA5E9','#3B82F6','#6366F1','#8B5CF6','#EC4899'
+];
 let whDeg=0, whActive=false, whDragging=false, whLastAngle=0, whVel=0, whLastTime=0;
-const W_COLORS=['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899'];
+
 function initWheel(){
-  const svg=document.getElementById('wheelSvg'); svg.innerHTML='';
-  const cx=130,cy=130,r=124,n=ITEMS.length,step=2*Math.PI/n;
-  ITEMS.forEach((it,i)=>{
+  const svg=document.getElementById('wheelSvg');
+  svg.innerHTML='';
+  const cx=170, cy=170, r=162, n=WHEEL_ITEMS.length, step=2*Math.PI/n;
+  WHEEL_ITEMS.forEach((it,i)=>{
     const a1=i*step-Math.PI/2, a2=(i+1)*step-Math.PI/2;
-    const x1=cx+r*Math.cos(a1), y1=cy+r*Math.sin(a1), x2=cx+r*Math.cos(a2), y2=cy+r*Math.sin(a2);
+    const x1=cx+r*Math.cos(a1), y1=cy+r*Math.sin(a1);
+    const x2=cx+r*Math.cos(a2), y2=cy+r*Math.sin(a2);
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');
     path.setAttribute('d',`M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`);
-    path.setAttribute('fill',W_COLORS[i]); path.setAttribute('stroke','#fff'); path.setAttribute('stroke-width','2');
+    path.setAttribute('fill',W_COLORS[i%W_COLORS.length]);
+    path.setAttribute('stroke','#fff');
+    path.setAttribute('stroke-width','1.8');
     svg.appendChild(path);
-    const mid=a1+step/2, tx=cx+78*Math.cos(mid), ty=cy+78*Math.sin(mid);
+
+    const midDeg = (i*360/n) + (180/n) - 90;
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('transform',`translate(${cx},${cy}) rotate(${midDeg})`);
     const t=document.createElementNS('http://www.w3.org/2000/svg','text');
-    t.setAttribute('x',tx); t.setAttribute('y',ty+5); t.setAttribute('text-anchor','middle');
-    t.setAttribute('fill','#fff'); t.setAttribute('font-size','13'); t.setAttribute('font-weight','bold');
-    t.textContent=it.en; svg.appendChild(t);
+    t.setAttribute('x', r-10);
+    t.setAttribute('y', 4);
+    t.setAttribute('text-anchor','end');
+    t.setAttribute('fill','#fff');
+    t.setAttribute('font-size', it.label.length > 18 ? '9.2' : (it.label.length > 12 ? '10.2' : '11.5'));
+    t.setAttribute('font-weight','bold');
+    t.textContent=it.label;
+    g.appendChild(t);
+    svg.appendChild(g);
   });
+
+  // Merkez daire
+  const hub=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  hub.setAttribute('cx',cx); hub.setAttribute('cy',cy); hub.setAttribute('r','20');
+  hub.setAttribute('fill','#fff'); hub.setAttribute('stroke','#1D4ED8'); hub.setAttribute('stroke-width','3');
+  svg.appendChild(hub);
+  const ht=document.createElementNS('http://www.w3.org/2000/svg','text');
+  ht.setAttribute('x',cx); ht.setAttribute('y',cy+4); ht.setAttribute('text-anchor','middle');
+  ht.setAttribute('fill','#1D4ED8'); ht.setAttribute('font-size','10'); ht.setAttribute('font-weight','800');
+  ht.textContent='3-G';
+  svg.appendChild(ht);
+
   bindWheelDrag();
 }
-function getPointerAngle(e,el){ const rect=el.getBoundingClientRect(); return Math.atan2(e.clientY-(rect.top+rect.height/2), e.clientX-(rect.left+rect.width/2))*(180/Math.PI); }
-function getSelectedIndexFromDeg(deg){ return Math.floor((((360-(deg%360))+360)%360)/60)%ITEMS.length; }
+function getPointerAngle(e,el){
+  const rect=el.getBoundingClientRect();
+  return Math.atan2(e.clientY-(rect.top+rect.height/2), e.clientX-(rect.left+rect.width/2))*(180/Math.PI);
+}
+function getSelectedIndexFromDeg(deg){
+  const n=WHEEL_ITEMS.length, slice=360/n;
+  return Math.floor((((360-(deg%360))+360)%360)/slice)%n;
+}
+function getClickedWheelIndex(e, box){
+  const rect=box.getBoundingClientRect();
+  const dx=e.clientX-(rect.left+rect.width/2);
+  const dy=e.clientY-(rect.top+rect.height/2);
+  let deg=Math.atan2(dy,dx)*(180/Math.PI)+90;
+  deg=(deg%360+360)%360;
+  const wheelRot=((whDeg%360)+360)%360;
+  const rel=((deg-wheelRot)%360+360)%360;
+  const slice=360/WHEEL_ITEMS.length;
+  return Math.floor(rel/slice)%WHEEL_ITEMS.length;
+}
 function showWheelQuestion(idx){
-  const it=ITEMS[idx], ask=QUESTIONS[Math.floor(Math.random()*2)];
+  const it=WHEEL_ITEMS[idx];
+  speak(it.say);
   document.getElementById('whQ').style.display='block';
-  document.getElementById('whAsk').textContent='❓ '+ask;
-  document.getElementById('whPrompt').textContent=`"${it.sent}" ne demek? ${it.emoji}`;
+  const whAsk=document.getElementById('whAsk');
+  whAsk.textContent='🔊 Dinlemek için dokun: '+it.text;
+  whAsk.style.cursor='pointer';
+  whAsk.onclick=()=>speak(it.say);
+  document.getElementById('whPrompt').innerHTML=`<span style="cursor:pointer;text-decoration:underline;" onclick="speak('${it.say}')">"${it.text}"</span> ne demek? ${it.emoji}`;
+
+  const uniqueTrs = [...new Set(WHEEL_ITEMS.map(x=>x.tr))];
+  const wrongOpts = shuffle(uniqueTrs.filter(tr=>tr!==it.tr)).slice(0,3);
+  const opts = shuffle([it.tr, ...wrongOpts]);
+
   const box=document.getElementById('whOpts'); box.innerHTML=''; let answered=false;
-  shuffle([it,...shuffle(ITEMS.filter(x=>x.key!==it.key)).slice(0,3)]).forEach(o=>{
-    const b=document.createElement('button'); b.className='opt-btn'; b.textContent=`Hava ${o.tr.toLowerCase()}.`;
+  opts.forEach(trOpt=>{
+    const b=document.createElement('button');
+    b.className='opt-btn';
+    b.textContent=trOpt;
     b.onclick=()=>{
       if(answered) return;
-      if(o.key===it.key){ answered=true; b.classList.add('correct'); speak(ask+' '+it.sent); addScore('wheel',4); document.getElementById('whFb').className='fb ok'; document.getElementById('whFb').textContent='🎉 Harika! (+4 puan)'; }
-      else { b.classList.add('wrong'); document.getElementById('whFb').className='fb err'; document.getElementById('whFb').textContent=`❌ Doğrusu: Hava ${it.tr.toLowerCase()}.`; }
+      if(trOpt===it.tr){
+        answered=true;
+        b.classList.add('correct');
+        speak(it.say);
+        addScore('wheel',4);
+        document.getElementById('whFb').className='fb ok';
+        document.getElementById('whFb').textContent='🎉 Harika! (+4 puan)';
+      } else {
+        b.classList.add('wrong');
+        document.getElementById('whFb').className='fb err';
+        document.getElementById('whFb').textContent=`❌ Doğrusu: ${it.tr}`;
+      }
     };
     box.appendChild(b);
   });
 }
 function bindWheelDrag(){
   const box=document.getElementById('wheelBox'), svg=document.getElementById('wheelSvg');
-  box.onpointerdown=(e)=>{ if(whActive) return; whDragging=true; svg.style.transition='none'; whLastAngle=getPointerAngle(e,box); whLastTime=performance.now(); whVel=0; box.setPointerCapture(e.pointerId); };
+  let movedDist=0, downX=0, downY=0;
+  box.onpointerdown=(e)=>{
+    if(whActive) return;
+    whDragging=true; movedDist=0; downX=e.clientX; downY=e.clientY;
+    svg.style.transition='none';
+    whLastAngle=getPointerAngle(e,box); whLastTime=performance.now(); whVel=0;
+    try{ box.setPointerCapture(e.pointerId); }catch(err){}
+  };
   box.onpointermove=(e)=>{
     if(!whDragging) return;
+    movedDist=Math.max(movedDist, Math.hypot(e.clientX-downX, e.clientY-downY));
     const ang=getPointerAngle(e,box); let delta=ang-whLastAngle;
     if(delta>180) delta-=360; if(delta<-180) delta+=360;
     const now=performance.now(), dt=Math.max(1,now-whLastTime);
     whVel=delta/dt; whDeg+=delta; svg.style.transform=`rotate(${whDeg}deg)`;
     whLastAngle=ang; whLastTime=now;
   };
-  const endDrag=()=>{
+  const endDrag=(e)=>{
     if(!whDragging) return;
-    whDragging=false; whActive=true;
+    whDragging=false;
+    if(movedDist < 8){
+      const idx=getClickedWheelIndex(e, box);
+      const it=WHEEL_ITEMS[idx];
+      if(it) speak(it.say);
+      return;
+    }
+    whActive=true;
     document.getElementById('whQ').style.display='none'; document.getElementById('whFb').textContent='';
     whDeg += Math.abs(whVel)>0.08 ? whVel*1200 : 360;
     svg.style.transition='transform 2.4s cubic-bezier(.15,.75,.25,1)';
@@ -616,7 +776,10 @@ function bindWheelDrag(){
 function spinWheel(){
   if(whActive||whDragging) return; whActive=true;
   document.getElementById('whQ').style.display='none'; document.getElementById('whFb').textContent='';
-  const idx=Math.floor(Math.random()*ITEMS.length), target=360-(idx*60+30), currentMod=((whDeg%360)+360)%360;
+  const n=WHEEL_ITEMS.length, slice=360/n;
+  const idx=Math.floor(Math.random()*n);
+  const target=360-(idx*slice + slice/2);
+  const currentMod=((whDeg%360)+360)%360;
   whDeg += 1440 + ((target-currentMod+360)%360);
   const svg=document.getElementById('wheelSvg');
   svg.style.transition='transform 3.2s cubic-bezier(.17,.67,.22,1)';
