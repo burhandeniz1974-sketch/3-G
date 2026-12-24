@@ -69,6 +69,34 @@ h2.sec{font-size:1.28rem;margin:0}
 .done-badge{background:#16A34A;color:#fff;font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:12px;display:none}
 .f-card.is-done .done-badge{display:inline-block}
 
+
+/* Duyuru Panosu Slaytı (En fazla 6 Duyuru) */
+.slider{position:relative;overflow:hidden;border-radius:26px;margin-top:6px;box-shadow:0 14px 34px rgba(31,42,55,.16);background:#fff}
+.slider-track{display:flex;transition:transform .55s cubic-bezier(.25,.8,.25,1);will-change:transform}
+.slide{min-width:100%;color:#fff;display:flex;align-items:center;justify-content:space-between;min-height:240px;padding:30px 64px 52px 34px;position:relative}
+.slide .txt{max-width:580px;z-index:2}
+.slide .pill{display:inline-block;background:rgba(255,255,255,.26);font-weight:700;font-size:.76rem;letter-spacing:.4px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:10px}
+.slide h3{font-size:clamp(1.35rem,4vw,2rem);line-height:1.18;margin-bottom:8px}
+.slide p{opacity:.95;font-size:.98rem;margin-bottom:18px;line-height:1.45}
+.slide .go{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;font-weight:800;padding:11px 22px;border-radius:30px;font-size:.94rem;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:transform .15s}
+.slide .go:hover{transform:translateY(-2px)}
+.slide .big{font-size:clamp(64px,14vw,116px);line-height:1;margin-left:16px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.15))}
+.slide .done-badge{display:none;margin-left:10px;background:#16A34A;color:#fff;font-size:.78rem;font-weight:800;padding:6px 12px;border-radius:16px;vertical-align:middle}
+.slide.is-done .done-badge{display:inline-block}
+.s-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:none;background:rgba(255,255,255,.28);color:#fff;font-size:1.35rem;font-weight:bold;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.s-arrow:hover{background:rgba(255,255,255,.45)}
+.s-arrow.l{left:12px}
+.s-arrow.r{right:12px}
+.s-dots{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5}
+.s-dots button{width:10px;height:10px;border-radius:50%;border:none;background:rgba(255,255,255,.5);padding:0;cursor:pointer;transition:all .25s}
+.s-dots button.on{background:#fff;width:26px;border-radius:6px}
+@media(max-width:600px){
+  .slide{padding:26px 22px 52px;min-height:220px}
+  .slide .big{display:none}
+  .s-arrow{width:34px;height:34px;font-size:1.1rem}
+  .s-arrow.l{left:6px}.s-arrow.r{right:6px}
+}
+
 /* Ders Karoları */
 .courses{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media(min-width:700px){.courses{grid-template-columns:repeat(5,1fr)}}
@@ -113,6 +141,65 @@ footer b{color:var(--ink)}
     });
   }
   checkDomain();
+
+  // Duyuru Panosu Slayt Kontrolü (Otomatik geçiş + Oklar + Noktalar + Dokunmatik kaydırma)
+  var track = document.getElementById('sliderTrack');
+  var dotsBox = document.getElementById('sliderDots');
+  var sliderEl = document.getElementById('duyuruSlider');
+  var prevBtn = document.getElementById('slidePrev');
+  var nextBtn = document.getElementById('slideNext');
+  if (track && dotsBox && sliderEl) {
+    var slides = track.querySelectorAll('.slide');
+    var totalSlides = slides.length;
+    var curSlide = 0;
+    var autoTimer = null;
+
+    for (var i = 0; i < totalSlides; i++) {
+      (function(idx){
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.setAttribute('aria-label', (idx + 1) + '. duyuru');
+        if (idx === 0) d.className = 'on';
+        d.addEventListener('click', function(){ goSlide(idx); restartAuto(); });
+        dotsBox.appendChild(d);
+      })(i);
+    }
+
+    function goSlide(n) {
+      curSlide = (n + totalSlides) % totalSlides;
+      track.style.transform = 'translateX(-' + (curSlide * 100) + '%)';
+      var dots = dotsBox.querySelectorAll('button');
+      for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('on', k === curSlide);
+    }
+    function startAuto() {
+      stopAuto();
+      autoTimer = setInterval(function(){ goSlide(curSlide + 1); }, 5000);
+    }
+    function stopAuto() {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+    }
+    function restartAuto() { stopAuto(); startAuto(); }
+
+    if (prevBtn) prevBtn.addEventListener('click', function(){ goSlide(curSlide - 1); restartAuto(); });
+    if (nextBtn) nextBtn.addEventListener('click', function(){ goSlide(curSlide + 1); restartAuto(); });
+
+    sliderEl.addEventListener('mouseenter', stopAuto);
+    sliderEl.addEventListener('mouseleave', startAuto);
+
+    // Dokunmatik kaydırma (Swipe)
+    var touchStartX = 0;
+    sliderEl.addEventListener('touchstart', function(e){
+      touchStartX = e.touches[0].clientX;
+      stopAuto();
+    }, {passive: true});
+    sliderEl.addEventListener('touchend', function(e){
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) goSlide(dx < 0 ? curSlide + 1 : curSlide - 1);
+      startAuto();
+    }, {passive: true});
+
+    startAuto();
+  }
 })();
 </script>
 </head>
@@ -153,122 +240,88 @@ footer b{color:var(--ink)}
   </div>
 
   <div class="sec-head">
-    <h2 class="sec">🌟 Bu Haftanın Etkinlikleri</h2>
-    <span class="sec-sub">Tıkla ve hemen başla</span>
+    <h2 class="sec">📢 Duyuru Panosu</h2>
+    <span class="sec-sub">Öne çıkan 6 etkinlik & duyuru</span>
   </div>
 
-  <div class="featured-grid">
-    <!-- 0. MANŞET: WEATHER (HAVA DURUMU) -->
-    <a class="f-card" data-activity-id="weather-hava-durumu" href="weather-hava-durumu.html" style="background:linear-gradient(135deg,#0284C7,#38BDF8)">
-      <div class="f-top">
-        <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
-        <span class="f-icon">🌤️</span>
+  <div class="slider" id="duyuruSlider" aria-label="Duyuru Panosu Slaytı">
+    <div class="slider-track" id="sliderTrack">
+      <!-- 1. DUYURU: TEKİR MELODİKA (YENİ) -->
+      <div class="slide" data-activity-id="tekir-melodika" style="background:linear-gradient(135deg,#EC4899,#8B5CF6)">
+        <div class="txt">
+          <span class="pill">🎵 Müzik · 🆕 Yeni Şarkı</span>
+          <h3>Tekir – Melodika Eğitimi</h3>
+          <p>Söz-Müzik: Ferit Hilmi Atrek. 4/4 ölçülü renkli notalar, yavaş/normal tempo ayarı ve etkileşimli melodika klavyesiyle hemen çal!</p>
+          <a class="go" href="tekir-melodika.html">Şarkıyı Çal →</a>
+          <span class="done-badge">✅ Tamamlandı</span>
+        </div>
+        <div class="big">🐱</div>
       </div>
-      <div>
-        <h3>Weather (Hava Durumu)</h3>
-        <p>How is the weather? / What is the weather like? 8 etkinlik ve çarkıfelek (100 puan).</p>
-      </div>
-      <div class="f-foot">
-        <span class="go-btn">Başla →</span>
-        <span class="done-badge">✅ Tamamlandı</span>
-      </div>
-    </a>
 
-    <!-- 1. MANŞET: SCHOOL OBJECTS -->
-    <a class="f-card" data-activity-id="school-objects" href="school-objects.html" style="background:linear-gradient(135deg,#2563EB,#0891B2)">
-      <div class="f-top">
-        <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
-        <span class="f-icon">🎒</span>
+      <!-- 2. DUYURU: WEATHER (HAVA DURUMU) -->
+      <div class="slide" data-activity-id="weather-hava-durumu" style="background:linear-gradient(135deg,#0284C7,#38BDF8)">
+        <div class="txt">
+          <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
+          <h3>Weather (Hava Durumu)</h3>
+          <p>How is the weather? / What is the weather like? 8 etkinlik ve 14 dilimli çarkıfelek (100 puan).</p>
+          <a class="go" href="weather-hava-durumu.html">Başla →</a>
+          <span class="done-badge">✅ Tamamlandı</span>
+        </div>
+        <div class="big">🌤️</div>
       </div>
-      <div>
-        <h3>School Objects (Okul Eşyaları)</h3>
-        <p>20 okul eşyası: Ezber kartı, eşleştirme, şans çarkı, dinleme, yazma ve kelime avı.</p>
-      </div>
-      <div class="f-foot">
-        <span class="go-btn">Başla →</span>
-        <span class="done-badge">✅ Tamamlandı</span>
-      </div>
-    </a>
 
-    <!-- 2. MANŞET: İNGİLİZCE ALFABE (Dosya adına göre güncellendi) -->
-    <a class="f-card" data-activity-id="alfabe" href="i_ngilizce_alfabe_etkinli_i.html" style="background:linear-gradient(135deg,#7C3AED,#DB2777)">
-      <div class="f-top">
-        <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
-        <span class="f-icon">🅰️</span>
+      <!-- 3. DUYURU: SCHOOL OBJECTS -->
+      <div class="slide" data-activity-id="school-objects" style="background:linear-gradient(135deg,#2563EB,#0891B2)">
+        <div class="txt">
+          <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
+          <h3>School Objects (Okul Eşyaları)</h3>
+          <p>20 okul eşyası: Ezber kartı, eşleştirme, şans çarkı, dinleme, yazma ve sürüklemeli kelime avı.</p>
+          <a class="go" href="school-objects.html">Başla →</a>
+          <span class="done-badge">✅ Tamamlandı</span>
+        </div>
+        <div class="big">🎒</div>
       </div>
-      <div>
-        <h3>İngilizce Alfabe (A–Z)</h3>
-        <p>26 harfin sesli okunuşları, harf eşleştirme, alfabetik sıralama ve kelime avı.</p>
-      </div>
-      <div class="f-foot">
-        <span class="go-btn">Başla →</span>
-        <span class="done-badge">✅ Tamamlandı</span>
-      </div>
-    </a>
 
-    <!-- 3. MANŞET: 20'YE KADAR RİTMİK SAYMALAR (Dosya adına göre güncellendi) -->
-    <a class="f-card" data-activity-id="sayilar-20" href="20_ye_kadar_say_lar_ve_ritmik_saymalar.html" style="background:linear-gradient(135deg,#059669,#0D9488)">
-      <div class="f-top">
-        <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
-        <span class="f-icon">🔢</span>
+      <!-- 4. DUYURU: İNGİLİZCE ALFABE -->
+      <div class="slide" data-activity-id="alfabe" style="background:linear-gradient(135deg,#7C3AED,#DB2777)">
+        <div class="txt">
+          <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
+          <h3>İngilizce Alfabe (A–Z)</h3>
+          <p>26 harfin sesli okunuşları, harf eşleştirme, alfabetik sıralama ve kelime avı.</p>
+          <a class="go" href="i_ngilizce_alfabe_etkinli_i.html">Başla →</a>
+          <span class="done-badge">✅ Tamamlandı</span>
+        </div>
+        <div class="big">🅰️</div>
       </div>
-      <div>
-        <h3>1–20 Sayılar ve Ritmik Saymalar</h3>
-        <p>20'ye kadar İngilizce sayılar, ikişer-üçer-beşer ritmik sayma ve sesli testler.</p>
-      </div>
-      <div class="f-foot">
-        <span class="go-btn">Başla →</span>
-        <span class="done-badge">✅ Tamamlandı</span>
-      </div>
-    </a>
 
-    <!-- 4. Saat Okuma -->
-    <a class="f-card" data-activity-id="saat-okuma-5-gorev" href="saat-okuma-5-gorev.html" style="background:linear-gradient(135deg,#F59E0B,#1E40AF)">
-      <div class="f-top">
-        <span class="pill">🧮 Matematik · 🏆 Değerlendirme</span>
-        <span class="f-icon">🏆</span>
+      <!-- 5. DUYURU: 20'YE KADAR RİTMİK SAYMALAR -->
+      <div class="slide" data-activity-id="sayilar-20" style="background:linear-gradient(135deg,#059669,#0D9488)">
+        <div class="txt">
+          <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
+          <h3>1–20 Sayılar ve Ritmik Saymalar</h3>
+          <p>20'ye kadar İngilizce sayılar, ikişer-üçer-beşer ritmik sayma ve sesli testler.</p>
+          <a class="go" href="20_ye_kadar_say_lar_ve_ritmik_saymalar.html">Başla →</a>
+          <span class="done-badge">✅ Tamamlandı</span>
+        </div>
+        <div class="big">🔢</div>
       </div>
-      <div>
-        <h3>Saat Okuma – 5 Görev (100 Puan)</h3>
-        <p>5 otomatik görev, her biri 20 puan. Sonucun öğretmenine otomatik gider.</p>
-      </div>
-      <div class="f-foot">
-        <span class="go-btn">Başla →</span>
-        <span class="done-badge">✅ Tamamlandı</span>
-      </div>
-    </a>
 
-    <!-- 5. Sayfa 28 Okul Diyalogları -->
-    <a class="f-card" data-activity-id="sayfa28-okul-diyaloglari" href="sayfa28-okul-diyaloglari.html" style="background:linear-gradient(135deg,#0891B2,#0E7490)">
-      <div class="f-top">
-        <span class="pill">🔤 İngilizce · 🧩 Etkileşimli</span>
-        <span class="f-icon">📘</span>
+      <!-- 6. DUYURU: SAAT OKUMA -->
+      <div class="slide" data-activity-id="saat-okuma-5-gorev" style="background:linear-gradient(135deg,#F59E0B,#1E40AF)">
+        <div class="txt">
+          <span class="pill">🧮 Matematik · 🏆 Değerlendirme</span>
+          <h3>Saat Okuma – 5 Görev (100 Puan)</h3>
+          <p>5 otomatik görev, her biri 20 puan. Sonucun öğretmenine otomatik gider.</p>
+          <a class="go" href="saat-okuma-5-gorev.html">Başla →</a>
+          <span class="done-badge">✅ Tamamlandı</span>
+        </div>
+        <div class="big">🏆</div>
       </div>
-      <div>
-        <h3>Sayfa 28 – Okul Diyalogları</h3>
-        <p>Ay, doğum günü, hemşire, kütüphaneci ve görevliler.</p>
-      </div>
-      <div class="f-foot">
-        <span class="go-btn">Başla →</span>
-        <span class="done-badge">✅ Tamamlandı</span>
-      </div>
-    </a>
+    </div>
 
-    <!-- 6. Sayfa 34-35 Resimli Hikaye -->
-    <a class="f-card" data-activity-id="sayfa34-35-resimli-hikaye" href="sayfa34-35-resimli-hikaye.html" style="background:linear-gradient(135deg,#F59E0B,#DB2777)">
-      <div class="f-top">
-        <span class="pill">🔤 İngilizce · 📖 Hikaye</span>
-        <span class="f-icon">🎉</span>
-      </div>
-      <div>
-        <h3>Sayfa 34-35 – Resimli Hikaye</h3>
-        <p>Eda'nın Doğum Günü Sürprizi (sesli ve çevirili).</p>
-      </div>
-      <div class="f-foot">
-        <span class="go-btn">Başla →</span>
-        <span class="done-badge">✅ Tamamlandı</span>
-      </div>
-    </a>
+    <button class="s-arrow l" id="slidePrev" type="button" aria-label="Önceki duyuru">‹</button>
+    <button class="s-arrow r" id="slideNext" type="button" aria-label="Sonraki duyuru">›</button>
+    <div class="s-dots" id="sliderDots" aria-label="Slayt göstergeleri"></div>
   </div>
 
   <div class="sec-head">
