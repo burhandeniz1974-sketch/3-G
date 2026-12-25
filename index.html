@@ -142,6 +142,180 @@ footer b{color:var(--ink)}
   }
   checkDomain();
 
+})();
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="mark">3G</span>
+      <span><b>Ali Kuşçu İlkokulu</b><small>3-G Sınıfı</small></span>
+    </a>
+    <button id="mbtn" type="button">Dersler ▾</button>
+  </div>
+  <div id="mpanel">
+    <div class="wrap">
+      <a href="hayat-bilgisi.html">🌍&nbsp; Hayat Bilgisi</a>
+      <a href="fen-bilimleri.html">🔬&nbsp; Fen Bilimleri</a>
+      <a href="matematik.html">🧮&nbsp; Matematik</a>
+      <a href="turkce.html">📖&nbsp; Türkçe</a>
+      <a href="ingilizce.html">🔤&nbsp; İngilizce</a>
+      <a href="gorsel-sanatlar.html">🎨&nbsp; Görsel Sanatlar</a>
+      <a href="muzik.html">🎵&nbsp; Müzik</a>
+      <a href="beden-egitimi.html">⚽&nbsp; Beden Eğitimi</a>
+      <a href="serbest-etkinlikler.html">🧩&nbsp; Serbest Etkinlikler</a>
+      <a href="satranc.html">♟️&nbsp; Satranç</a>
+      <a href="index.html">🏠&nbsp; Ana Sayfa</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="welcome-bar">
+    <h1 class="hello">Merhaba 3-G! 👋<small>Bir etkinlik seç ve öğrenmeye başla.</small></h1>
+    <div class="student-pill" title="Adını bir kez yazdığında etkinliklerde otomatik görünür">
+      <span>👤</span>
+      <input type="text" id="homeStudentName" placeholder="Adın Soyadın..." autocomplete="name">
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2 class="sec">📢 Duyuru Panosu</h2>
+    <span class="sec-sub">Öne çıkan 6 etkinlik & duyuru</span>
+  </div>
+
+  <div class="slider" id="duyuruSlider" aria-label="Duyuru Panosu Slaytı">
+    <div class="slider-track" id="sliderTrack">
+      <!-- 1. DUYURU: WEATHER & SEASONS (YENİ) -->
+      <div class="slide" data-activity-id="weather-seasons" style="background:linear-gradient(135deg,#0284C7,#10B981)">
+        <div class="txt">
+          <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
+          <h3>Weather & Seasons (Hava Durumu ve Mevsimler)</h3>
+          <p>What is the weather like? / What is the season? Hot, warm, cool, cold, rainy, spring, summer, fall/autumn, winter. 8 etkinlik ve 14 dilimli çarkıfelek!</p>
+          <a class="go" href="weather-seasons.html">Başla →</a>
+          <span class="done-badge">✅ Tamamlandı</span>
+        </div>
+        <div class="big">🌡️</div>
+      </div>
+
+      <!-- 2. DUYURU: TEKİR MELODİKA (YENİ) -->
+      <div class="slide" data-activity-id="tekir-melodika" style="background:linear-gradient(135deg,#EC4899,#8B5CF6)">
+        <div class="txt">
+          <span class="pill">🎵 Müzik · 🆕 Yeni Şarkı</span>
+          <h3>Tekir – Melodika Eğitimi</h3>
+          <p>Söz-Müzik: Ferit Hilmi Atrek. 4/4 ölçülü renkli notalar, yavaş/normal tempo ayarı ve etkileşimli melodika klavyesiyle hemen çal!</p>
+          <a class="go" href="tekir-melodika.html">Şarkıyı Çal →</a>
+          <span class="done-badge">✅ Tamamlandı</span>
+        </div>
+        <div class="big">🐱</div>
+      </div>
+
+      <!-- 3. DUYURU: WEATHER (HAVA DURUMU) -->
+      <div class="slide" data-activity-id="weather-hava-durumu" style="background:linear-gradient(135deg,#0284C7,#38BDF8)">
+        <div class="txt">
+          <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
+          <h3>Weather (Hava Durumu)</h3>
+          <p>How is the weather? / What is the weather like? 8 etkinlik ve 14 dilimli çarkıfelek (100 puan).</p>
+          <a class="go" href="weather-hava-durumu.html">Başla →</a>
+          <span class="done-badge">✅ Tamamlandı</span>
+        </div>
+        <div class="big">🌤️</div>
+      </div>
+
+      <!-- 4. DUYURU: SCHOOL OBJECTS -->
+      <div class="slide" data-activity-id="school-objects" style="background:linear-gradient(135deg,#2563EB,#0891B2)">
+        <div class="txt">
+          <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
+          <h3>School Objects (Okul Eşyaları)</h3>
+          <p>20 okul eşyası: Ezber kartı, eşleştirme, şans çarkı, dinleme, yazma ve sürüklemeli kelime avı.</p>
+          <a class="go" href="school-objects.html">Başla →</a>
+          <span class="done-badge">✅ Tamamlandı</span>
+        </div>
+        <div class="big">🎒</div>
+      </div>
+
+      <!-- 5. DUYURU: İNGİLİZCE ALFABE -->
+      <div class="slide" data-activity-id="alfabe" style="background:linear-gradient(135deg,#7C3AED,#DB2777)">
+        <div class="txt">
+          <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
+          <h3>İngilizce Alfabe (A–Z)</h3>
+          <p>26 harfin sesli okunuşları, harf eşleştirme, alfabetik sıralama ve kelime avı.</p>
+          <a class="go" href="i_ngilizce_alfabe_etkinli_i.html">Başla →</a>
+          <span class="done-badge">✅ Tamamlandı</span>
+        </div>
+        <div class="big">🅰️</div>
+      </div>
+
+      <!-- 6. DUYURU: 20'YE KADAR RİTMİK SAYMALAR -->
+      <div class="slide" data-activity-id="sayilar-20" style="background:linear-gradient(135deg,#059669,#0D9488)">
+        <div class="txt">
+          <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
+          <h3>1–20 Sayılar ve Ritmik Saymalar</h3>
+          <p>20'ye kadar İngilizce sayılar, ikişer-üçer-beşer ritmik sayma ve sesli testler.</p>
+          <a class="go" href="20_ye_kadar_say_lar_ve_ritmik_saymalar.html">Başla →</a>
+          <span class="done-badge">✅ Tamamlandı</span>
+        </div>
+        <div class="big">🔢</div>
+      </div>
+
+    </div>
+
+    <button class="s-arrow l" id="slidePrev" type="button" aria-label="Önceki duyuru">‹</button>
+    <button class="s-arrow r" id="slideNext" type="button" aria-label="Sonraki duyuru">›</button>
+    <div class="s-dots" id="sliderDots" aria-label="Slayt göstergeleri"></div>
+  </div>
+
+  <div class="sec-head">
+    <h2 class="sec">🎒 Derslerimiz</h2>
+    <span class="sec-sub">Tüm ders etkinlikleri</span>
+  </div>
+
+  <div class="courses">
+    <a class="tile" href="hayat-bilgisi.html" style="background:#27AE60"><i>🌍</i>Hayat Bilgisi</a>
+    <a class="tile" href="fen-bilimleri.html" style="background:#14B8A6"><i>🔬</i>Fen Bilimleri</a>
+    <a class="tile" href="matematik.html" style="background:#F59E0B"><i>🧮</i>Matematik</a>
+    <a class="tile" href="turkce.html" style="background:#EF4444"><i>📖</i>Türkçe</a>
+    <a class="tile" href="ingilizce.html" style="background:#3B82F6"><i>🔤</i>İngilizce</a>
+    <a class="tile" href="gorsel-sanatlar.html" style="background:#A855F7"><i>🎨</i>Görsel Sanatlar</a>
+    <a class="tile" href="muzik.html" style="background:#EC4899"><i>🎵</i>Müzik</a>
+    <a class="tile" href="beden-egitimi.html" style="background:#0EA5E9"><i>⚽</i>Beden Eğitimi</a>
+    <a class="tile" href="serbest-etkinlikler.html" style="background:#F97316"><i>🧩</i>Serbest Etkinlikler</a>
+    <a class="tile" href="satranc.html" style="background:#475569"><i>♟️</i>Satranç</a>
+  </div>
+</div>
+
+<footer>
+  <b>Ali Kuşçu İlkokulu · 3-G Sınıfı</b><br>
+  Hazırlayan: Burhan DENİZ
+</footer>
+
+<script>
+(function(){
+  var mbtn = document.getElementById('mbtn');
+  var mpanel = document.getElementById('mpanel');
+  if (mbtn && mpanel) {
+    mbtn.addEventListener('click', function(){ mpanel.classList.toggle('open'); });
+    mpanel.addEventListener('click', function(e){ if (e.target.tagName === 'A') mpanel.classList.remove('open'); });
+  }
+
+  var nameInput = document.getElementById('homeStudentName');
+  if (nameInput) {
+    try { nameInput.value = localStorage.getItem('ogrenci_ad_soyad') || ''; } catch(e) {}
+    nameInput.addEventListener('input', function(){
+      try { localStorage.setItem('ogrenci_ad_soyad', nameInput.value.trim()); } catch(e) {}
+    });
+  }
+
+  try {
+    var completed = JSON.parse(localStorage.getItem('3g_completed_activities') || '[]');
+    document.querySelectorAll('[data-activity-id]').forEach(function(card){
+      var id = card.getAttribute('data-activity-id');
+      if (completed.indexOf(id) !== -1) card.classList.add('is-done');
+    });
+  } catch(e) {}
+
   // Duyuru Panosu Slayt Kontrolü (Otomatik geçiş + Oklar + Noktalar + Dokunmatik kaydırma)
   var track = document.getElementById('sliderTrack');
   var dotsBox = document.getElementById('sliderDots');
@@ -200,178 +374,7 @@ footer b{color:var(--ink)}
 
     startAuto();
   }
-})();
-</script>
-</head>
-<body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <span class="mark">3G</span>
-      <span><b>Ali Kuşçu İlkokulu</b><small>3-G Sınıfı</small></span>
-    </a>
-    <button id="mbtn" type="button">Dersler ▾</button>
-  </div>
-  <div id="mpanel">
-    <div class="wrap">
-      <a href="hayat-bilgisi.html">🌍&nbsp; Hayat Bilgisi</a>
-      <a href="fen-bilimleri.html">🔬&nbsp; Fen Bilimleri</a>
-      <a href="matematik.html">🧮&nbsp; Matematik</a>
-      <a href="turkce.html">📖&nbsp; Türkçe</a>
-      <a href="ingilizce.html">🔤&nbsp; İngilizce</a>
-      <a href="gorsel-sanatlar.html">🎨&nbsp; Görsel Sanatlar</a>
-      <a href="muzik.html">🎵&nbsp; Müzik</a>
-      <a href="beden-egitimi.html">⚽&nbsp; Beden Eğitimi</a>
-      <a href="serbest-etkinlikler.html">🧩&nbsp; Serbest Etkinlikler</a>
-      <a href="satranc.html">♟️&nbsp; Satranç</a>
-      <a href="index.html">🏠&nbsp; Ana Sayfa</a>
-    </div>
-  </div>
-</header>
-
-<div class="wrap">
-  <div class="welcome-bar">
-    <h1 class="hello">Merhaba 3-G! 👋<small>Bir etkinlik seç ve öğrenmeye başla.</small></h1>
-    <div class="student-pill" title="Adını bir kez yazdığında etkinliklerde otomatik görünür">
-      <span>👤</span>
-      <input type="text" id="homeStudentName" placeholder="Adın Soyadın..." autocomplete="name">
-    </div>
-  </div>
-
-  <div class="sec-head">
-    <h2 class="sec">📢 Duyuru Panosu</h2>
-    <span class="sec-sub">Öne çıkan 6 etkinlik & duyuru</span>
-  </div>
-
-  <div class="slider" id="duyuruSlider" aria-label="Duyuru Panosu Slaytı">
-    <div class="slider-track" id="sliderTrack">
-      <!-- 1. DUYURU: TEKİR MELODİKA (YENİ) -->
-      <div class="slide" data-activity-id="tekir-melodika" style="background:linear-gradient(135deg,#EC4899,#8B5CF6)">
-        <div class="txt">
-          <span class="pill">🎵 Müzik · 🆕 Yeni Şarkı</span>
-          <h3>Tekir – Melodika Eğitimi</h3>
-          <p>Söz-Müzik: Ferit Hilmi Atrek. 4/4 ölçülü renkli notalar, yavaş/normal tempo ayarı ve etkileşimli melodika klavyesiyle hemen çal!</p>
-          <a class="go" href="tekir-melodika.html">Şarkıyı Çal →</a>
-          <span class="done-badge">✅ Tamamlandı</span>
-        </div>
-        <div class="big">🐱</div>
-      </div>
-
-      <!-- 2. DUYURU: WEATHER (HAVA DURUMU) -->
-      <div class="slide" data-activity-id="weather-hava-durumu" style="background:linear-gradient(135deg,#0284C7,#38BDF8)">
-        <div class="txt">
-          <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
-          <h3>Weather (Hava Durumu)</h3>
-          <p>How is the weather? / What is the weather like? 8 etkinlik ve 14 dilimli çarkıfelek (100 puan).</p>
-          <a class="go" href="weather-hava-durumu.html">Başla →</a>
-          <span class="done-badge">✅ Tamamlandı</span>
-        </div>
-        <div class="big">🌤️</div>
-      </div>
-
-      <!-- 3. DUYURU: SCHOOL OBJECTS -->
-      <div class="slide" data-activity-id="school-objects" style="background:linear-gradient(135deg,#2563EB,#0891B2)">
-        <div class="txt">
-          <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
-          <h3>School Objects (Okul Eşyaları)</h3>
-          <p>20 okul eşyası: Ezber kartı, eşleştirme, şans çarkı, dinleme, yazma ve sürüklemeli kelime avı.</p>
-          <a class="go" href="school-objects.html">Başla →</a>
-          <span class="done-badge">✅ Tamamlandı</span>
-        </div>
-        <div class="big">🎒</div>
-      </div>
-
-      <!-- 4. DUYURU: İNGİLİZCE ALFABE -->
-      <div class="slide" data-activity-id="alfabe" style="background:linear-gradient(135deg,#7C3AED,#DB2777)">
-        <div class="txt">
-          <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
-          <h3>İngilizce Alfabe (A–Z)</h3>
-          <p>26 harfin sesli okunuşları, harf eşleştirme, alfabetik sıralama ve kelime avı.</p>
-          <a class="go" href="i_ngilizce_alfabe_etkinli_i.html">Başla →</a>
-          <span class="done-badge">✅ Tamamlandı</span>
-        </div>
-        <div class="big">🅰️</div>
-      </div>
-
-      <!-- 5. DUYURU: 20'YE KADAR RİTMİK SAYMALAR -->
-      <div class="slide" data-activity-id="sayilar-20" style="background:linear-gradient(135deg,#059669,#0D9488)">
-        <div class="txt">
-          <span class="pill">🔤 İngilizce · 🆕 Yeni</span>
-          <h3>1–20 Sayılar ve Ritmik Saymalar</h3>
-          <p>20'ye kadar İngilizce sayılar, ikişer-üçer-beşer ritmik sayma ve sesli testler.</p>
-          <a class="go" href="20_ye_kadar_say_lar_ve_ritmik_saymalar.html">Başla →</a>
-          <span class="done-badge">✅ Tamamlandı</span>
-        </div>
-        <div class="big">🔢</div>
-      </div>
-
-      <!-- 6. DUYURU: SAAT OKUMA -->
-      <div class="slide" data-activity-id="saat-okuma-5-gorev" style="background:linear-gradient(135deg,#F59E0B,#1E40AF)">
-        <div class="txt">
-          <span class="pill">🧮 Matematik · 🏆 Değerlendirme</span>
-          <h3>Saat Okuma – 5 Görev (100 Puan)</h3>
-          <p>5 otomatik görev, her biri 20 puan. Sonucun öğretmenine otomatik gider.</p>
-          <a class="go" href="saat-okuma-5-gorev.html">Başla →</a>
-          <span class="done-badge">✅ Tamamlandı</span>
-        </div>
-        <div class="big">🏆</div>
-      </div>
-    </div>
-
-    <button class="s-arrow l" id="slidePrev" type="button" aria-label="Önceki duyuru">‹</button>
-    <button class="s-arrow r" id="slideNext" type="button" aria-label="Sonraki duyuru">›</button>
-    <div class="s-dots" id="sliderDots" aria-label="Slayt göstergeleri"></div>
-  </div>
-
-  <div class="sec-head">
-    <h2 class="sec">🎒 Derslerimiz</h2>
-    <span class="sec-sub">Tüm ders etkinlikleri</span>
-  </div>
-
-  <div class="courses">
-    <a class="tile" href="hayat-bilgisi.html" style="background:#27AE60"><i>🌍</i>Hayat Bilgisi</a>
-    <a class="tile" href="fen-bilimleri.html" style="background:#14B8A6"><i>🔬</i>Fen Bilimleri</a>
-    <a class="tile" href="matematik.html" style="background:#F59E0B"><i>🧮</i>Matematik</a>
-    <a class="tile" href="turkce.html" style="background:#EF4444"><i>📖</i>Türkçe</a>
-    <a class="tile" href="ingilizce.html" style="background:#3B82F6"><i>🔤</i>İngilizce</a>
-    <a class="tile" href="gorsel-sanatlar.html" style="background:#A855F7"><i>🎨</i>Görsel Sanatlar</a>
-    <a class="tile" href="muzik.html" style="background:#EC4899"><i>🎵</i>Müzik</a>
-    <a class="tile" href="beden-egitimi.html" style="background:#0EA5E9"><i>⚽</i>Beden Eğitimi</a>
-    <a class="tile" href="serbest-etkinlikler.html" style="background:#F97316"><i>🧩</i>Serbest Etkinlikler</a>
-    <a class="tile" href="satranc.html" style="background:#475569"><i>♟️</i>Satranç</a>
-  </div>
-</div>
-
-<footer>
-  <b>Ali Kuşçu İlkokulu · 3-G Sınıfı</b><br>
-  Hazırlayan: Burhan DENİZ
-</footer>
-
-<script>
-(function(){
-  var mbtn = document.getElementById('mbtn');
-  var mpanel = document.getElementById('mpanel');
-  if (mbtn && mpanel) {
-    mbtn.addEventListener('click', function(){ mpanel.classList.toggle('open'); });
-    mpanel.addEventListener('click', function(e){ if (e.target.tagName === 'A') mpanel.classList.remove('open'); });
-  }
-
-  var nameInput = document.getElementById('homeStudentName');
-  if (nameInput) {
-    try { nameInput.value = localStorage.getItem('ogrenci_ad_soyad') || ''; } catch(e) {}
-    nameInput.addEventListener('input', function(){
-      try { localStorage.setItem('ogrenci_ad_soyad', nameInput.value.trim()); } catch(e) {}
-    });
-  }
-
-  try {
-    var completed = JSON.parse(localStorage.getItem('3g_completed_activities') || '[]');
-    document.querySelectorAll('[data-activity-id]').forEach(function(card){
-      var id = card.getAttribute('data-activity-id');
-      if (completed.indexOf(id) !== -1) card.classList.add('is-done');
-    });
-  } catch(e) {}
 })();
 </script>
 </body>
